@@ -1,0 +1,133 @@
+name: Build ZapFast Echo 0.22.2-6
+on:
+  push:
+    branches: ['release/0.22.2-6']
+    paths: ['.github/workflows/release.yml', 'src/**', 'scripts/**', 'packaging/**', 'docs/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: zapfast-echo-release-0.22.2-6
+  cancel-in-progress: false
+jobs:
+  client:
+    if: github.repository == 'harrisonk0/zapfast-echo' && github.ref == 'refs/heads/release/0.22.2-6'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    container:
+      image: ubuntu@sha256:90aa95dc2dc1c90f4757324b71c82f19bcafc69e46b22ac44fa3aeef7541a563
+    steps:
+      - name: Install signed Ubuntu snapshot compiler and libraries
+        shell: bash
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates
+          printf '%s\n' 'Types: deb' 'URIs: https://snapshot.ubuntu.com/ubuntu/20261224T070000Z/' \
+            'Suites: noble noble-updates noble-security' 'Components: main universe' \
+            'Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg' 'Check-Valid-Until: no' > /etc/apt/sources.list.d/ubuntu.sources
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            ca-certificates curl git build-essential pkg-config python3 \
+            libxkbcommon-dev libwayland-dev libgl1-mesa-dev libasound2-dev \
+            libpipewire-0.3-dev clang libclang-dev cmake perl
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install pinned Rust on ARM64
+        shell: bash
+        run: |
+          curl --proto '=https' --proto-redir '=https' -fsSL 'https://static.rust-lang.org/rustup/archive/1.29.0/aarch64-unknown-linux-gnu/rustup-init' -o /tmp/rustup-init
+          printf '%s  %s\n' '9732d6c5e2a098d3521fca8145d826ae0aaa067ef2385ead08e6feac88fa5792' /tmp/rustup-init | sha256sum -c
+          chmod 0755 /tmp/rustup-init
+          /tmp/rustup-init -y --profile minimal --default-toolchain 1.100.1
+          printf '%s\n' "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - name: Compile and check the ARM64 client and notices
+        shell: bash
+        run: bash scripts/build-zapfast-arm64.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: rebuilt-arm64-client
+          path: build/client/
+          compression-level: 1
+          if-no-files-found: error
+          retention-days: 3
+  validate:
+    needs: client
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.26.6'
+          cache: false
+      - name: Install assembler tools and both QEMU user-mode emulators
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ubuntu-keyring dpkg-dev binutils xfonts-utils qemu-user-static python3-cryptography
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: rebuilt-arm64-client
+          path: build/client
+      - name: Assemble verified source and release assets, check both ABIs offline, and validate Setup pins
+        shell: bash
+        run: bash scripts/package-release.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: checked-release
+          path: build/dist/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: offline-proof
+          path: build/offline-proof/
+          retention-days: 3
+  release:
+    needs: validate
+    if: github.repository == 'harrisonk0/zapfast-echo' && github.ref == 'refs/heads/release/0.22.2-6'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: checked-release
+          path: dist
+      - name: Stage a draft, verify GitHub's asset digests and sizes, then publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd dist
+          tag=v0.22.2-6
+          [[ "$(jq -er .version addon.json)" == "${tag#v}" ]]
+          sha256sum --check --strict SHA256SUMS
+          for item in zapfast-echo-arm addon.json SHA256SUMS runtime.tar.gz focus.tar.gz keyboard.tar.gz entry.json \
+            ubuntu-corresponding-source.tar.gz zapfast-client-source.tar.gz zapfast-echo-build-source.tar.gz; do
+            test -s "$item"
+          done
+          # Leave a failed upload as a draft. Never replace an existing release or tag.
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --draft --title "ZapFast Echo ${tag#v}" --notes-file REDISTRIBUTION.md -- ./*
+          id=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq ".[] | select(.tag_name == \"$tag\" and .draft) | .id")
+          [[ "$id" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/releases/$id" > "$RUNNER_TEMP/draft.json"
+          jq -e --arg commit "$GITHUB_SHA" '.draft and .target_commitish == $commit' "$RUNNER_TEMP/draft.json"
+          n=$(find . -maxdepth 1 -type f | wc -l)
+          jq -e --argjson n "$n" '(.assets | length) == $n' "$RUNNER_TEMP/draft.json"
+          for item in *; do
+            hash=$(sha256sum "$item" | cut -d' ' -f1)
+            size=$(stat -c %s "$item")
+            jq -e --arg f "$item" --arg h "sha256:$hash" --argjson n "$size" \
+              '.assets | any(.name == $f and .digest == $h and .size == $n and .state == "uploaded")' "$RUNNER_TEMP/draft.json"
+          done
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq '{html_url,draft,tag_name,assets:[.assets[]|{name,size,digest,browser_download_url}]}' | tee -a "$GITHUB_STEP_SUMMARY"
