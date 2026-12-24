@@ -10,7 +10,11 @@ git clone --depth 1 --branch v0.22.2 https://github.com/crmne/zapfast.git "$ZAPF
 [[ $(git -C "$ZAPFAST_SOURCE_DIR" rev-parse HEAD) == "$pin" ]]
 # This GitHub tag is unsigned. Authenticate the immutable content independently
 # of the tag name with a reviewed SHA-256 of the canonical Git tar stream.
-git -C "$ZAPFAST_SOURCE_DIR" archive --format=tar HEAD | sha256sum -c <<< 'd80fbf53d63f8324981b3d722565dc90bb9916145837b1e93a025be782a8f68b  -'
+archive_hash=$(git -C "$ZAPFAST_SOURCE_DIR" -c tar.umask=0022 archive --format=tar HEAD | sha256sum | cut -d' ' -f1)
+if [[ $archive_hash != '87ed67ab4f91461720deb666ec2933a30a1993ffdfce24748d7f06996d092a32' ]]; then
+  printf 'Unexpected source archive SHA-256: %s\n' "$archive_hash" >&2
+  exit 1
+fi
 python3 scripts/patch-zapfast.py "$ZAPFAST_SOURCE_DIR" > "$ZAPFAST_CLIENT_OUT/replaced-wav-sha256.txt"
 cp scripts/patch-zapfast.py "$ZAPFAST_SOURCE_DIR/patch-zapfast-echo.py"
 cd -- "$ZAPFAST_SOURCE_DIR"
