@@ -1,0 +1,20 @@
+{
+  "id": "zapfast-echo",
+  "version": "0.22.2-5",
+  "command": [
+    "zapfast-echo"
+  ],
+  "files": [
+    "runtime.tar.gz",
+    "focus.tar.gz",
+    "keyboard.tar.gz"
+  ],
+  "ports": [],
+  "root": false,
+  "memory_mb": 440,
+  "api": 1,
+  "capabilities": [
+    "screen",
+    "panel"
+  ]
+}
