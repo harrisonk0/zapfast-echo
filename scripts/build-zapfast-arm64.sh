@@ -22,8 +22,8 @@ export RUSTFLAGS="--remap-path-prefix=$PWD=/usr/src/zapfast --remap-path-prefix=
 export CFLAGS="-ffile-prefix-map=$PWD=/usr/src/zapfast -ffile-prefix-map=$CARGO_HOME=/usr/src/cargo"
 export CXXFLAGS="$CFLAGS"
 rustup target add --toolchain 1.100.1 aarch64-unknown-linux-gnu
-cargo +1.100.1 fetch --locked --target aarch64-unknown-linux-gnu
-cargo +1.100.1 metadata --locked --offline --filter-platform aarch64-unknown-linux-gnu --format-version 1 | python3 "$here/scripts/zapfast-cargo-notices.py" "$ZAPFAST_CLIENT_OUT"
+cargo +1.100.1 fetch --locked
+cargo +1.100.1 metadata --locked --offline --filter-platform aarch64-unknown-linux-gnu --format-version 1 | python3 "$here/scripts/zapfast-cargo-notices.py" "$ZAPFAST_CLIENT_OUT" --supplements "$here/packaging/cargo-notices"
 cargo +1.100.1 build --locked --offline --release --target aarch64-unknown-linux-gnu
 cp target/aarch64-unknown-linux-gnu/release/zapfast LICENSE THIRD-PARTY-NOTICES.md "$ZAPFAST_CLIENT_OUT/"
 # Check the original PCM sequences against both the released ELF and patched source.

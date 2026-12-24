@@ -19,7 +19,10 @@ jobs:
     steps:
       - name: Install signed Ubuntu snapshot compiler and libraries
         shell: bash
+        timeout-minutes: 20
         run: |
+          printf '%s\n' 'Acquire::Retries "2";' 'Acquire::http::Timeout "35";' \
+            'Acquire::https::Timeout "35";' 'Acquire::Languages "none";' > /etc/apt/apt.conf.d/95ci-download
           apt-get update
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates
           printf '%s\n' 'Types: deb' 'URIs: https://snapshot.ubuntu.com/ubuntu/20261224T070000Z/' \
@@ -111,7 +114,7 @@ jobs:
           [[ "$(jq -er .version addon.json)" == "${tag#v}" ]]
           sha256sum --check --strict SHA256SUMS
           for item in zapfast-echo-arm addon.json SHA256SUMS runtime.tar.gz focus.tar.gz keyboard.tar.gz entry.json \
-            ubuntu-corresponding-source.tar.gz zapfast-client-source.tar.gz zapfast-echo-build-source.tar.gz; do
+            ubuntu-corresponding-source.tar.gz zapfast-client-source.tar.gz zapfast-client-mpl-source.tar.gz zapfast-echo-build-source.tar.gz; do
             test -s "$item"
           done
           # Leave a failed upload as a draft. Never replace an existing release or tag.

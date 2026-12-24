@@ -1,0 +1,396 @@
+{
+  "accesskit 0.25.2": {
+    "crate_paths": [],
+    "expression": "MIT OR Apache-2.0",
+    "files": [
+      "accesskit/LICENSE-APACHE",
+      "accesskit/LICENSE-MIT",
+      "accesskit/LICENSE.chromium"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/AccessKit/accesskit/tar.gz/f3026222559c7f5f46d8f25cb7404de68eb149f0. Archive SHA-256: 73740672d233da3e863d7b2814ed05de88ba964bbbf6e4dd859ac27c2e09db52. Upstream paths: LICENSE-APACHE, LICENSE-MIT, LICENSE.chromium."
+  },
+  "accesskit_atspi_common 0.21.1": {
+    "crate_paths": [],
+    "expression": "MIT OR Apache-2.0",
+    "files": [
+      "accesskit/LICENSE-APACHE",
+      "accesskit/LICENSE-MIT",
+      "accesskit/LICENSE.chromium"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/AccessKit/accesskit/tar.gz/f3026222559c7f5f46d8f25cb7404de68eb149f0. Archive SHA-256: 73740672d233da3e863d7b2814ed05de88ba964bbbf6e4dd859ac27c2e09db52. Upstream paths: LICENSE-APACHE, LICENSE-MIT, LICENSE.chromium."
+  },
+  "accesskit_consumer 0.39.2": {
+    "crate_paths": [],
+    "expression": "MIT OR Apache-2.0",
+    "files": [
+      "accesskit/LICENSE-APACHE",
+      "accesskit/LICENSE-MIT",
+      "accesskit/LICENSE.chromium"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/AccessKit/accesskit/tar.gz/f3026222559c7f5f46d8f25cb7404de68eb149f0. Archive SHA-256: 73740672d233da3e863d7b2814ed05de88ba964bbbf6e4dd859ac27c2e09db52. Upstream paths: LICENSE-APACHE, LICENSE-MIT, LICENSE.chromium."
+  },
+  "accesskit_unix 0.24.1": {
+    "crate_paths": [],
+    "expression": "MIT OR Apache-2.0",
+    "files": [
+      "accesskit/LICENSE-APACHE",
+      "accesskit/LICENSE-MIT",
+      "accesskit/LICENSE.chromium"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/AccessKit/accesskit/tar.gz/f3026222559c7f5f46d8f25cb7404de68eb149f0. Archive SHA-256: 73740672d233da3e863d7b2814ed05de88ba964bbbf6e4dd859ac27c2e09db52. Upstream paths: LICENSE-APACHE, LICENSE-MIT, LICENSE.chromium."
+  },
+  "accesskit_winit 0.34.2": {
+    "crate_paths": [],
+    "expression": "Apache-2.0",
+    "files": [
+      "accesskit/LICENSE-APACHE",
+      "accesskit/LICENSE-MIT",
+      "accesskit/LICENSE.chromium"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/AccessKit/accesskit/tar.gz/f3026222559c7f5f46d8f25cb7404de68eb149f0. Archive SHA-256: 73740672d233da3e863d7b2814ed05de88ba964bbbf6e4dd859ac27c2e09db52. Upstream paths: LICENSE-APACHE, LICENSE-MIT, LICENSE.chromium."
+  },
+  "asn1-rs-impl 0.2.0": {
+    "crate_paths": [],
+    "expression": "MIT/Apache-2.0",
+    "files": [
+      "asn1-rs-impl/LICENSE-APACHE",
+      "asn1-rs-impl/LICENSE-MIT"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/rusticata/asn1-rs/tar.gz/a20e5f7319c896737ad0f2557037817b91ad854f. Archive SHA-256: 4d191cb8e101a853a54ce3054c2737deae7f6b853dbdb7fe372dff5d38b736c6. Upstream paths: LICENSE-APACHE, LICENSE-MIT."
+  },
+  "audio-core 0.2.1": {
+    "crate_paths": [],
+    "expression": "MIT OR Apache-2.0",
+    "files": [
+      "audio-core/LICENSE-APACHE",
+      "audio-core/LICENSE-MIT"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/udoprog/audio/tar.gz/10489fc46bea493755dcd0195b7d7d605e5b72a8. Archive SHA-256: ca3a19f4b83217bc148829368828dd0f87824a6fab28b20bf54f2bebb7999a07. Upstream paths: LICENSE-APACHE, LICENSE-MIT."
+  },
+  "cookie-factory 0.3.3": {
+    "crate_paths": [],
+    "expression": "MIT",
+    "files": [
+      "cookie-factory/MIT.txt"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/rust-bakery/cookie-factory/tar.gz/d36b805dbd7dd65f2df947235c5bcc573afe2c76. Archive SHA-256: 974a08cc89853fe331ca62d26ac2708da61366db9015e39c61218ce582df8b8c. Upstream paths: LICENSES/MIT.txt."
+  },
+  "crc32c 0.6.8": {
+    "crate_paths": [
+      "README.md"
+    ],
+    "expression": "Apache-2.0/MIT",
+    "files": [
+      "standards/Apache-2.0.txt"
+    ],
+    "provenance": "Apache-2.0 option named in the exact crates.io release README; full text from https://www.apache.org/licenses/LICENSE-2.0.txt."
+  },
+  "dasp_sample 0.11.0": {
+    "crate_paths": [],
+    "expression": "MIT OR Apache-2.0",
+    "files": [
+      "dasp_sample/LICENSE-APACHE",
+      "dasp_sample/LICENSE-MIT",
+      "standards/Apache-2.0.txt"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/rustaudio/sample/tar.gz/97c3bb9b2363c0b46ac1633858bf1054fd02a980. Archive SHA-256: 724aa9a6df84f92e7914f53b8c76ab558a0a6fc923e98eb5ffed9923c1dd1b01. Upstream paths: LICENSE-APACHE, LICENSE-MIT."
+  },
+  "defmt-parser 1.0.0": {
+    "crate_paths": [],
+    "expression": "MIT OR Apache-2.0",
+    "files": [
+      "defmt-parser/LICENSE-APACHE",
+      "defmt-parser/LICENSE-MIT"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/knurling-rs/defmt/tar.gz/4a8cdb44891ed57b8ff5a023b6bec7137c48708f. Archive SHA-256: 0e5f4244d6418305ed6fc363c86c7e1e2effa72744cc14605384b69e69479bfc. Upstream paths: LICENSE-APACHE, LICENSE-MIT."
+  },
+  "diesel_attribute_parser 0.1.0": {
+    "crate_paths": [],
+    "expression": "MIT OR Apache-2.0",
+    "files": [
+      "diesel_attribute_parser/LICENSE-APACHE",
+      "diesel_attribute_parser/LICENSE-MIT"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/diesel-rs/diesel/tar.gz/f01af46c267ad842db2f3140ba76ac993910eda3. Archive SHA-256: 4c90f448bc9666053cda3b6d2e6297f46cd0a797a1684efc24f21c8f2b6b1671. Upstream paths: LICENSE-APACHE, LICENSE-MIT."
+  },
+  "egui_table 0.12.0": {
+    "crate_paths": [],
+    "expression": "MIT OR Apache-2.0",
+    "files": [
+      "egui_table/LICENSE-APACHE",
+      "egui_table/LICENSE-MIT"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/rerun-io/egui_crates/tar.gz/5e68f409fbfecca16dc3f298918a08d6c9cb9a71. Archive SHA-256: d1328d6d70c8d1a307ddba0702ba9bc9b51bb0b9fa9389ae9d476c6fc54522e4. Upstream paths: LICENSE-APACHE, LICENSE-MIT."
+  },
+  "enum-map 3.1.0": {
+    "crate_paths": [],
+    "expression": "MIT OR Apache-2.0",
+    "files": [
+      "enum-map-a09d924a/Apache-2.0.txt"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeberg.org/sugar700/enum-map/archive/a09d924a4afde4e2864a1df7b1438a5e6cdf3e7e.tar.gz. Archive SHA-256: 2b98147beb88310e27d6983dd074fbace77255d72bd1888d6c1e82b2e917253e. Upstream paths: LICENSES/Apache-2.0.txt. Apache-2.0 option selected."
+  },
+  "enum-map-derive 1.0.1": {
+    "crate_paths": [],
+    "expression": "MIT OR Apache-2.0",
+    "files": [
+      "enum-map-derive-ccf562d3/Apache-2.0.txt"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeberg.org/sugar700/enum-map/archive/ccf562d340723530d54f7bdfeb1782b4ded803a7.tar.gz. Archive SHA-256: 96a80503e61a67a519e22cdd7b853cf0b2aba8533d3e9e69ca385c4269a4dcf4. Upstream paths: LICENSES/Apache-2.0.txt. Apache-2.0 option selected."
+  },
+  "epaint_default_fonts 0.38.0": {
+    "crate_paths": [
+      "fonts/egui-icons.txt",
+      "fonts/Hack-Regular.txt",
+      "fonts/OFL.txt",
+      "fonts/emoji-icon-font-mit-license.txt",
+      "fonts/UFL.txt"
+    ],
+    "expression": "(MIT OR Apache-2.0) AND OFL-1.1 AND Ubuntu-font-1.0",
+    "files": [],
+    "provenance": "Exact notices bundled with unmodified fonts in the pinned egui fork. No fonts are sold on their own.",
+    "reviewed_license_expression": true
+  },
+  "fastframe-fonts 0.20.0": {
+    "crate_paths": [
+      "fonts/Inter-LICENSE.txt"
+    ],
+    "expression": "MIT AND OFL-1.1",
+    "files": [],
+    "provenance": "Exact Inter font notice as bundled by the pinned fastframe dependency. Font is unmodified and not sold on its own.",
+    "reviewed_license_expression": true
+  },
+  "gl_generator 0.14.0": {
+    "crate_paths": [],
+    "expression": "Apache-2.0",
+    "files": [
+      "gl_generator/LICENSE"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/brendanzab/gl-rs/tar.gz/ea503e8d5fb6d73c6030e6191ce738cd3bf3433e. Archive SHA-256: 53b3eab26b32a9d85873551cd89f51d861a7903586d1abbe516f2c889ff2eb5d. Upstream paths: LICENSE."
+  },
+  "khronos_api 3.1.0": {
+    "crate_paths": [],
+    "expression": "Apache-2.0",
+    "files": [
+      "khronos_api/LICENSE"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/brendanzab/gl-rs/tar.gz/f150967b1c44ae888e6676f93f639ebc82771bdc. Archive SHA-256: 1ac009661551976bc6e30f90ba2ce23d8117804c2bc6bfb4486ce8fb1352c00b. Upstream paths: LICENSE."
+  },
+  "nom-language 0.1.0": {
+    "crate_paths": [],
+    "expression": "MIT",
+    "files": [
+      "nom-language/LICENSE"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/rust-bakery/nom/tar.gz/2cec1b3e4c9ccac62c902d60c00de6d1549ccbe1. Archive SHA-256: e39b57f0d81366242a0b12657e8c74bf6d12362df56acfc7e1321ee294f43b8b. Upstream paths: LICENSE."
+  },
+  "oncemutex 0.1.1": {
+    "crate_paths": [
+      "README.md"
+    ],
+    "expression": "MIT/Apache-2.0",
+    "files": [
+      "standards/Apache-2.0.txt"
+    ],
+    "provenance": "Apache-2.0 option named in the exact crates.io release README; full text from https://www.apache.org/licenses/LICENSE-2.0.txt."
+  },
+  "openh264 0.9.10": {
+    "crate_paths": [
+      "README.md"
+    ],
+    "expression": "BSD-2-Clause",
+    "files": [
+      "openh264/BSD-2-Clause.txt"
+    ],
+    "provenance": "The locked openh264 crate README identifies Ralf Biedert as the wrapper rights holder and links the BSD-2-Clause terms; the sys crate ships Cisco’s separate upstream notices. CI compiles the source, rather than redistributing Cisco’s prebuilt decoder."
+  },
+  "openh264-sys2 0.9.10": {
+    "crate_paths": [
+      "README.md",
+      "upstream/LICENSE"
+    ],
+    "expression": "BSD-2-Clause",
+    "files": [
+      "openh264/BSD-2-Clause.txt"
+    ],
+    "provenance": "The locked openh264 crate README identifies Ralf Biedert as the wrapper rights holder and links the BSD-2-Clause terms; the sys crate ships Cisco’s separate upstream notices. CI compiles the source, rather than redistributing Cisco’s prebuilt decoder."
+  },
+  "profiling 1.0.18": {
+    "crate_paths": [],
+    "expression": "MIT OR Apache-2.0",
+    "files": [
+      "profiling/LICENSE-APACHE",
+      "profiling/LICENSE-MIT"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/aclysma/profiling/tar.gz/8271551172eb6fa4cba47369aedd93790c623df9. Archive SHA-256: dd2320b7f74b378456559520c89db3e147a7a67708d84236e893b02b40519044. Upstream paths: LICENSE-APACHE, LICENSE-MIT."
+  },
+  "rtc-crypto 0.21.1": {
+    "crate_paths": [],
+    "expression": "MIT/Apache-2.0",
+    "files": [
+      "rtc-crypto/LICENSE-APACHE",
+      "rtc-crypto/LICENSE-MIT"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/webrtc-rs/rtc/tar.gz/2a732df55ca4bcf26b80914fa0f570cfaf74cfcb. Archive SHA-256: 6e56ef7fb1b364c88f10c45d1c1eeefdd7e3232d1895b8b0918694040bb1a5df. Upstream paths: LICENSE-APACHE, LICENSE-MIT."
+  },
+  "rtc-datachannel 0.21.1": {
+    "crate_paths": [],
+    "expression": "MIT/Apache-2.0",
+    "files": [
+      "rtc-crypto/LICENSE-APACHE",
+      "rtc-crypto/LICENSE-MIT"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/webrtc-rs/rtc/tar.gz/2a732df55ca4bcf26b80914fa0f570cfaf74cfcb. Archive SHA-256: 6e56ef7fb1b364c88f10c45d1c1eeefdd7e3232d1895b8b0918694040bb1a5df. Upstream paths: LICENSE-APACHE, LICENSE-MIT."
+  },
+  "rtc-dtls 0.21.1": {
+    "crate_paths": [],
+    "expression": "MIT/Apache-2.0",
+    "files": [
+      "rtc-crypto/LICENSE-APACHE",
+      "rtc-crypto/LICENSE-MIT"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/webrtc-rs/rtc/tar.gz/2a732df55ca4bcf26b80914fa0f570cfaf74cfcb. Archive SHA-256: 6e56ef7fb1b364c88f10c45d1c1eeefdd7e3232d1895b8b0918694040bb1a5df. Upstream paths: LICENSE-APACHE, LICENSE-MIT."
+  },
+  "rtc-sctp 0.21.1": {
+    "crate_paths": [],
+    "expression": "MIT/Apache-2.0",
+    "files": [
+      "rtc-crypto/LICENSE-APACHE",
+      "rtc-crypto/LICENSE-MIT"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/webrtc-rs/rtc/tar.gz/2a732df55ca4bcf26b80914fa0f570cfaf74cfcb. Archive SHA-256: 6e56ef7fb1b364c88f10c45d1c1eeefdd7e3232d1895b8b0918694040bb1a5df. Upstream paths: LICENSE-APACHE, LICENSE-MIT."
+  },
+  "rtc-shared 0.21.1": {
+    "crate_paths": [],
+    "expression": "MIT/Apache-2.0",
+    "files": [
+      "rtc-crypto/LICENSE-APACHE",
+      "rtc-crypto/LICENSE-MIT"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/webrtc-rs/rtc/tar.gz/2a732df55ca4bcf26b80914fa0f570cfaf74cfcb. Archive SHA-256: 6e56ef7fb1b364c88f10c45d1c1eeefdd7e3232d1895b8b0918694040bb1a5df. Upstream paths: LICENSE-APACHE, LICENSE-MIT."
+  },
+  "sonora-aec3 0.2.0": {
+    "crate_paths": [],
+    "expression": "BSD-3-Clause",
+    "files": [
+      "sonora-aec3/LICENSE"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/dignifiedquire/sonora/tar.gz/a024d6ef8351add55be5e8b1d6cc35f555787660. Archive SHA-256: 262914d588aed4340ee72da0a14da014aa38b9f63dedeaeb40a0db616bb7884f. Upstream paths: LICENSE."
+  },
+  "sqlcipher-src 420.0.0+sqlcipher-4.20.0-sqlite-3.54.1-libtomcrypt-1.18.2": {
+    "crate_paths": [
+      "LICENSE",
+      "sqlcipher/LICENSE-libtomcrypt",
+      "sqlcipher/LICENSE-sqlcipher"
+    ],
+    "expression": "MIT AND BSD-3-Clause AND blessing AND WTFPL",
+    "files": [],
+    "provenance": "Locked source package: MIT wrapper, BSD-3-Clause SQLCipher, public-domain SQLite amalgamation, and public-domain or WTFPL LibTomCrypt. The upstream README explains this expression, and the complete vendored notices accompany it.",
+    "reviewed_license_expression": true
+  },
+  "symphonia 0.5.5": {
+    "crate_paths": [],
+    "expression": "MPL-2.0",
+    "files": [
+      "symphonia/LICENSE"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/pdeljanov/Symphonia/tar.gz/6d533f26150953a882a6a111ebd13f0abf7129d5. Archive SHA-256: 76c5508378bf2c95490d9f5d5460a9658649df3c37fad8776d1f1a84e86c9be6. Upstream paths: LICENSE."
+  },
+  "symphonia-bundle-mp3 0.5.5": {
+    "crate_paths": [],
+    "expression": "MPL-2.0",
+    "files": [
+      "symphonia/LICENSE"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/pdeljanov/Symphonia/tar.gz/6d533f26150953a882a6a111ebd13f0abf7129d5. Archive SHA-256: 76c5508378bf2c95490d9f5d5460a9658649df3c37fad8776d1f1a84e86c9be6. Upstream paths: LICENSE."
+  },
+  "symphonia-codec-aac 0.5.5": {
+    "crate_paths": [],
+    "expression": "MPL-2.0",
+    "files": [
+      "symphonia/LICENSE"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/pdeljanov/Symphonia/tar.gz/6d533f26150953a882a6a111ebd13f0abf7129d5. Archive SHA-256: 76c5508378bf2c95490d9f5d5460a9658649df3c37fad8776d1f1a84e86c9be6. Upstream paths: LICENSE."
+  },
+  "symphonia-codec-pcm 0.5.5": {
+    "crate_paths": [],
+    "expression": "MPL-2.0",
+    "files": [
+      "symphonia/LICENSE"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/pdeljanov/Symphonia/tar.gz/6d533f26150953a882a6a111ebd13f0abf7129d5. Archive SHA-256: 76c5508378bf2c95490d9f5d5460a9658649df3c37fad8776d1f1a84e86c9be6. Upstream paths: LICENSE."
+  },
+  "symphonia-codec-vorbis 0.5.5": {
+    "crate_paths": [],
+    "expression": "MPL-2.0",
+    "files": [
+      "symphonia/LICENSE"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/pdeljanov/Symphonia/tar.gz/6d533f26150953a882a6a111ebd13f0abf7129d5. Archive SHA-256: 76c5508378bf2c95490d9f5d5460a9658649df3c37fad8776d1f1a84e86c9be6. Upstream paths: LICENSE."
+  },
+  "symphonia-core 0.5.5": {
+    "crate_paths": [],
+    "expression": "MPL-2.0",
+    "files": [
+      "symphonia/LICENSE"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/pdeljanov/Symphonia/tar.gz/6d533f26150953a882a6a111ebd13f0abf7129d5. Archive SHA-256: 76c5508378bf2c95490d9f5d5460a9658649df3c37fad8776d1f1a84e86c9be6. Upstream paths: LICENSE."
+  },
+  "symphonia-format-isomp4 0.5.5": {
+    "crate_paths": [],
+    "expression": "MPL-2.0",
+    "files": [
+      "symphonia/LICENSE"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/pdeljanov/Symphonia/tar.gz/6d533f26150953a882a6a111ebd13f0abf7129d5. Archive SHA-256: 76c5508378bf2c95490d9f5d5460a9658649df3c37fad8776d1f1a84e86c9be6. Upstream paths: LICENSE."
+  },
+  "symphonia-format-ogg 0.5.5": {
+    "crate_paths": [],
+    "expression": "MPL-2.0",
+    "files": [
+      "symphonia/LICENSE"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/pdeljanov/Symphonia/tar.gz/6d533f26150953a882a6a111ebd13f0abf7129d5. Archive SHA-256: 76c5508378bf2c95490d9f5d5460a9658649df3c37fad8776d1f1a84e86c9be6. Upstream paths: LICENSE."
+  },
+  "symphonia-format-riff 0.5.5": {
+    "crate_paths": [],
+    "expression": "MPL-2.0",
+    "files": [
+      "symphonia/LICENSE"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/pdeljanov/Symphonia/tar.gz/6d533f26150953a882a6a111ebd13f0abf7129d5. Archive SHA-256: 76c5508378bf2c95490d9f5d5460a9658649df3c37fad8776d1f1a84e86c9be6. Upstream paths: LICENSE."
+  },
+  "symphonia-metadata 0.5.5": {
+    "crate_paths": [],
+    "expression": "MPL-2.0",
+    "files": [
+      "symphonia/LICENSE"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/pdeljanov/Symphonia/tar.gz/6d533f26150953a882a6a111ebd13f0abf7129d5. Archive SHA-256: 76c5508378bf2c95490d9f5d5460a9658649df3c37fad8776d1f1a84e86c9be6. Upstream paths: LICENSE."
+  },
+  "symphonia-utils-xiph 0.5.5": {
+    "crate_paths": [],
+    "expression": "MPL-2.0",
+    "files": [
+      "symphonia/LICENSE"
+    ],
+    "provenance": "Licence material from the crates.io release source revision. Archive: https://codeload.github.com/pdeljanov/Symphonia/tar.gz/6d533f26150953a882a6a111ebd13f0abf7129d5. Archive SHA-256: 76c5508378bf2c95490d9f5d5460a9658649df3c37fad8776d1f1a84e86c9be6. Upstream paths: LICENSE."
+  },
+  "tr 0.1.11": {
+    "crate_paths": [],
+    "expression": "MIT",
+    "files": [
+      "tr/MIT.txt"
+    ],
+    "provenance": "Original MIT licence and copyright block from the start of src/lib.rs in the locked crates.io source. The separate xtr tool is not built or redistributed."
+  },
+  "webpki-roots 1.0.10": {
+    "crate_paths": [
+      "LICENSE"
+    ],
+    "expression": "CDLA-Permissive-2.0",
+    "files": [],
+    "provenance": "Original locked data licence; no changes to this independently generated, compiled-in CCADB root index.",
+    "reviewed_license_expression": true
+  }
+}

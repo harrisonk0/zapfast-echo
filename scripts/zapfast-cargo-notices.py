@@ -57,7 +57,9 @@ def obligations(expr):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('out', type=Path)
+    p.add_argument('--supplements', type=Path, required=True)
     args = p.parse_args()
+    reviewed = json.loads((args.supplements/'index.json').read_text())
     data = json.load(sys.stdin)
     nodes = {x['id']: x for x in data['resolve']['nodes']}
     pending = [data['resolve']['root']]
@@ -75,29 +77,45 @@ def main():
         source = pkg['source'] or 'ZapFast Echo client source'
         expr = pkg['license']
         label = f'{name} {vers}: {expr} ({source})'
-        if not expr or obligations(expr) == 2:
+        supplement = reviewed.get(f'{name} {vers}', {})
+        if supplement and supplement['expression'] != expr:
+            raise SystemExit(f'Licence expression changed for {name} {vers}')
+        requirement = obligations(expr) if expr else 2
+        if requirement == 2 and not supplement.get('reviewed_license_expression', False):
             unresolved.append(label)
             continue
         home = Path(pkg['manifest_path']).parent
-        files = set()
+        files = {}
         if given := pkg['license_file']:
-            files.add(home/given)
+            f = home/given
+            files[f] = given
         for folder in (home,*home.parents):
-            files.update(f for f in folder.iterdir() if f.is_file() and re.match(r'^(licen[cs]e|copying|notice|unlicense)(?:[._-]|$)',f.name,re.I))
-            if (folder/'.cargo-checksum.json').exists() or (folder/'.git').exists() or folder == Path.cwd() or folder == Path.home():
+            for f in folder.iterdir():
+                if f.is_file() and re.match(r'^(licen[cs]e|copying|notice|unlicense)(?:[._-]|$)',f.name,re.I):
+                    files.setdefault(f, f.name)
+            if any((folder/marker).exists() for marker in ('.cargo-ok','.cargo-checksum.json','.git')) or folder == Path.cwd() or folder == Path.home():
                 break
-        if not files:
-            unresolved.append(label+' (no license text located)')
+        for f in supplement.get('crate_paths', []):
+            files[home/f] = f
+        for f in supplement.get('files', []):
+            files[args.supplements/f] = f
+        if not files or any(not f.is_file() for f in files):
+            unresolved.append(label+' (required licence text not located)')
             continue
-        texts[label] = '\n'.join(f'--- {x.name} ---\n{x.read_text(encoding="utf-8-sig")}\n' for x in sorted(files))
-        if obligations(expr) == 1:
+        text = supplement.get('provenance', '')
+        texts[label] = text + '\n' + '\n'.join(
+            f'--- {rel} ---\n{f.read_text(encoding="utf-8-sig")}\n'
+            for f, rel in sorted(files.items(), key=lambda item: (item[1],item[0])))
+        if requirement == 1:
             if not (pkg['source'] or '').startswith('registry+'):
                 unresolved.append(label+' (MPL git workspace needs full source review)')
                 continue
-            shutil.copytree(home,args.out/'cargo-mpl-source'/f'{name}-{vers}',symlinks=True)
+            tree = args.out/'cargo-mpl-source'/f'{name}-{vers}'
+            shutil.copytree(home,tree,symlinks=True,ignore=shutil.ignore_patterns('.cargo-ok'))
+            (tree/'DISTRIBUTION-NOTICES.txt').write_text(label+'\n'+texts[label], encoding='utf-8')
     if unresolved:
         raise SystemExit('Unreviewed Cargo licenses:\n'+'\n'.join(unresolved))
-    with (args.out/'CARGO-LICENSES.txt').open('w') as out:
+    with (args.out/'CARGO-LICENSES.txt').open('w', encoding='utf-8') as out:
         for label, notice in texts.items():
             out.write(f'{label}\n{notice}\n')
 

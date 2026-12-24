@@ -32,9 +32,13 @@ without charge or a request to the maintainer.
   source bundle includes the tone generator and the original Cargo lockfile.
   The built-in GitHub executable updater is disabled; install code updates
   only through TECHO5 with pinned versioned assets.
-  `zapfast-client-mpl-source.tar.gz`, if generated, contains the original
-  preferred-form MPL Cargo packages; `app/CARGO-LICENSES.txt` names the linked
-  dependency licenses and their notices.
+  `zapfast-client-mpl-source.tar.gz` contains the exact preferred-form MPL Cargo
+  packages and their notices. `app/CARGO-LICENSES.txt` includes the notices for
+  the locked dependency tree. Where a crate archive omitted a notice, the
+  build-source bundle keeps the reviewed replacement and its provenance in
+  `packaging/cargo-notices/`. The runtime includes the unmodified fonts and
+  their original notices. The Rust client's separate compiled-in root index is
+  licensed under CDLA-Permissive-2.0, not the Ubuntu `ca-certificates` licence.
 - Users can substitute their own compatible libraries for the bundled shared
   libraries. For development, build the add-on from the sources and pass a
   locally built bundle to stock Setup using an own add-on entry with new pins.
