@@ -31,8 +31,19 @@ make -C build/ca-certificates-src/mozilla
 python3 scripts/build_runtime.py --rebuilt-client build/client --cert-source build/ca-certificates-src --expect-inputs packaging/release-ubuntu-lock.json
 python3 scripts/build-release.py --base-url "$base" --repo 'https://github.com/harrisonk0/zapfast-echo'
 (cd "$out"; sha256sum -c SHA256SUMS)
-readelf -A "$out/zapfast-echo-arm" | grep -E 'Tag_CPU_arch: v7$'
-if readelf -l "$out/zapfast-echo-arm" | grep -q INTERP; then exit 1; fi
+# Pure-Go ARM ELF files do not emit a GNU .ARM.attributes section. Read
+# the actual Go target metadata and require a static ARM32 Linux ELF.
+export LC_ALL=C
+elf_header=$(readelf -h "$out/zapfast-echo-arm")
+elf_segments=$(readelf -l "$out/zapfast-echo-arm")
+elf_dynamic=$(readelf -d "$out/zapfast-echo-arm")
+grep -Eq 'Class:[[:space:]]+ELF32$' <<< "$elf_header"
+grep -Eq 'Machine:[[:space:]]+ARM$' <<< "$elf_header"
+if grep -Eq 'INTERP' <<< "$elf_segments" || grep -Eq '\(NEEDED\)' <<< "$elf_dynamic"; then exit 1; fi
+build_settings=$(go version -m "$out/zapfast-echo-arm")
+for setting in GOOS=linux GOARCH=arm GOARM=7 CGO_ENABLED=0; do
+  grep -Eq "[[:space:]]build[[:space:]]+$setting$" <<< "$build_settings"
+done
 
 # Test the bytes shipped to Setup, not a second test-only archive.
 mkdir build/offline-runtime build/offline-proof
