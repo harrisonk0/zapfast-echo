@@ -1,6 +1,22 @@
 # Build from source
 
-Use a Linux workstation with Go 1.26.6 or newer, Python 3.10 or newer, Bash, APT with the official Ubuntu archive keyring, `dpkg-deb`, `curl`, `binutils`, `xfonts-utils` (`mkfontdir`), `make` and coreutils. An Ubuntu build workstation or container is simplest. Prepare these prerequisites separately; the scripts run as a regular user, do not add system package sources and do not install Ubuntu ARM64 packages onto the workstation. Allow room for downloads, unpacking and archives; 2 GB of free scratch space is a practical starting point.
+## Prerequisites
+
+Use a Linux workstation or VM on the Echo's LAN, with Python 3.10+ and Go 1.26.6 (or Go 1.21+ with automatic toolchain downloads enabled). On Ubuntu 24.04, install the build tools once:
+
+```sh
+sudo apt update && sudo apt install git python3 golang-go ubuntu-keyring dpkg curl binutils xfonts-utils iproute2 make
+```
+
+Then run the add-on helper as a regular user, not with `sudo`. Allow at least 2 GB of free scratch space. The build uses a separate APT cache and does not install ARM64 packages onto your machine or add package sources to your system.
+
+## Quick local build and install
+
+From the source checkout, run `python3 scripts/install-local.py`. You can pass the Echo's IPv4 address as an argument to skip the prompt. The helper chooses the workstation's LAN address, uses port 8765 by default (`--port 0` selects a free port), builds in a temporary folder, verifies the outputs and serves only the install files to the Echo and the workstation. Leave it running until Setup finishes. It closes the local server and cleans up the build on Ctrl+C. Nothing is installed on the Echo until you approve it in Setup.
+
+## Manual build and staging
+
+Use this path for a long-lived entry or a separate HTTPS host:
 
 ```sh
 make test

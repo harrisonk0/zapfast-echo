@@ -2,6 +2,18 @@
 
 An independent TECHO5 add-on that brings the Linux [ZapFast](https://github.com/crmne/zapfast) WhatsApp client to the 2nd-generation Echo Show 5. It runs through the stock add-on system, not as a firmware patch or an Amazon Alexa skill.
 
+## Install
+
+On a Linux computer on the same LAN as your **Echo Show 5 (2nd gen) running TECHO5 v1.6.84+**, install the [build prerequisites](docs/BUILD.md#prerequisites) once, then run:
+
+```sh
+git clone https://github.com/harrisonk0/zapfast-echo.git && python3 zapfast-echo/scripts/install-local.py
+```
+
+Enter your Echo's local IPv4 address when asked. The script builds from verified upstream downloads, then prints a temporary `entry.json` URL. Paste it in **TECHO5 Setup → System → Add-ons → Install your own add-on**. Select **Look at it**, review the permissions and approve **Install**. Leave the terminal open until Setup finishes; press **Ctrl+C** to close the server. Open ZapFast on the Echo and link it from your phone.
+
+Already cloned it? Run `python3 scripts/install-local.py` from the clone. For a manual build, a different network, or setup help, see [Build](docs/BUILD.md) and [Install](docs/INSTALL.md).
+
 ![Echo Tap offering “the” for “teh” on a synthetic 960 by 480 test form](docs/media/echo-tap-correction.png)
 
 *Echo Tap in the 960×480 lab fixture, using synthetic input. The screenshot contains no live chat, account or pairing code.*
@@ -26,11 +38,7 @@ An independent TECHO5 add-on that brings the Linux [ZapFast](https://github.com/
 | Resources | The entry requests 750 MB of disk allowance and 440 MB of RAM. These are add-on limits, not measured use. |
 | Account | You link your own existing WhatsApp account by scanning the QR from your phone. The upstream client needs network access to link and sync. |
 
-## Build and install
-
-1. [Build the two ARM64 runtime archives, the ARMv7 controller and the Setup entry](docs/BUILD.md).
-2. [Serve the checksummed files and install from **Install your own add-on** in TECHO5 Setup](docs/INSTALL.md).
-3. Open ZapFast from the addon's page. Link from your phone and try a short unsent draft before counting the install as done.
+## About the build
 
 This is a source repository: it does not contain the client binary, Ubuntu packages, a hosted install entry, or any private device data. The build pulls the official ZapFast 0.22.2 Linux ARM64 release and checks its published SHA-256. Each build writes fresh pins for your chosen host. No claim of official TECHO5 catalog approval, Amazon endorsement or WhatsApp affiliation is made. Messaging and typing are the focus; calls, audio, notifications, and models besides `cronos` are not part of the supported configuration.
 

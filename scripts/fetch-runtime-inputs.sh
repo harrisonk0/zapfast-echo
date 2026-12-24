@@ -4,7 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 : "${UBUNTU_KEYRING:=/usr/share/keyrings/ubuntu-archive-keyring.gpg}"
 [[ -r "$UBUNTU_KEYRING" ]] || { echo 'Install the ubuntu-keyring build dependency first.' >&2; exit 1; }
-build="$(mkdir -p build && cd build && pwd)"
+build_dir="${ZAPFAST_BUILD_DIR:-build}"
+build="$(mkdir -p -- "$build_dir" && cd -- "$build_dir" && pwd)"
 aptroot="$build/apt"
 mkdir -p "$aptroot/lists/partial" "$aptroot/archives/partial" "$build/inputs"
 touch "$aptroot/status"

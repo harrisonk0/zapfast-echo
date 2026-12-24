@@ -1,8 +1,8 @@
 # Install via stock TECHO5 Setup
 
-This is for a 2nd-generation Echo Show 5 already running TECHO5. Never flash anything to install this add-on. There is no universal install URL in this repository: generate an entry for your own asset host first.
+This is for a 2nd-generation Echo Show 5 already running TECHO5. Never flash anything to install this add-on. There is no universal install URL: your computer builds and temporarily serves its own entry. The [quick installer](../README.md#install) handles this when your Linux computer and Echo are on the same LAN. Follow the manual hosting steps below only if you need to serve the entry yourself.
 
-## Serve your build
+## Optional: serve your build manually
 
 1. Build and checksum the files using the [build instructions](BUILD.md).
 2. Copy the five pinned files (`addon.json`, `zapfast-echo-arm`, `runtime.tar.gz`, `focus.tar.gz`, `keyboard.tar.gz`) to the directory in your `BASE_URL`. Put `entry.json` at a stable URL you can keep using for updates. `entry.json` may live in the same directory for a one-off test. Verify the hosted bytes match the pins in the entry before opening Setup.
