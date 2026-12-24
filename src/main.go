@@ -22,7 +22,7 @@ import (
 )
 
 const id = "zapfast-echo"
-const version = "0.22.2-5"
+const version = "0.22.2-6"
 const bundle = "runtime.tar.gz"
 
 type args = map[string]any
@@ -251,6 +251,26 @@ func armCommand(root, app string, argv ...string) *exec.Cmd {
 	return exec.Command(loader, params...)
 }
 func newScratch() (string, error) { return os.MkdirTemp("/tmp", "zfe-") }
+
+// The dedicated TECHO5 tmpfs is noexec, so only caches go there. XKB helper
+// invocations, sockets, and other per-panel objects keep their existing path.
+func cacheDir(parent string) (string, error) {
+	if !safePath(parent) {
+		return "", errors.New("missing or unsafe TECHO5_ADDON_TMP path")
+	}
+	var st syscall.Statfs_t
+	if err := syscall.Statfs(parent, &st); err != nil {
+		return "", fmt.Errorf("inspect add-on cache filesystem: %w", err)
+	}
+	if st.Type != 0x01021994 { // Linux TMPFS_MAGIC
+		return "", errors.New("add-on cache directory is not tmpfs")
+	}
+	cache := filepath.Join(parent, "cache")
+	if err := privateDir(cache); err != nil {
+		return "", err
+	}
+	return cache, nil
+}
 func child(c *exec.Cmd, env []string, dir string) (<-chan error, error) {
 	c.Dir = dir
 	c.Env = env
@@ -280,8 +300,8 @@ func stopChild(c *exec.Cmd, ch <-chan error) {
 		<-ch
 	}
 }
-func envPairs(root, state, tmp, display, auth string) []string {
+func envPairs(root, state, tmp, cache, display, auth string) []string {
 	lib := filepath.Join(root, "usr/lib/aarch64-linux-gnu")
-	return []string{"PATH=" + filepath.Join(tmp, "helper") + ":/usr/bin:/bin", "LANG=C.UTF-8", "NSS_WRAPPER_PASSWD=" + filepath.Join(tmp, "passwd"), "NSS_WRAPPER_GROUP=" + filepath.Join(tmp, "group"), "HOME=" + filepath.Join(state, "home"), "XDG_RUNTIME_DIR=" + tmp, "TMPDIR=" + tmp, "XDG_CONFIG_HOME=" + filepath.Join(state, "config"), "XDG_DATA_HOME=" + filepath.Join(state, "data"), "XDG_CACHE_HOME=" + filepath.Join(state, "cache"), "XDG_SESSION_TYPE=x11", "DISPLAY=" + display, "XAUTHORITY=" + auth, "DBUS_SESSION_BUS_ADDRESS=unix:path=" + filepath.Join(tmp, "bus"), "ZAP_SIDE_ROOT=" + root, "GALLIUM_DRIVER=llvmpipe", "LP_NUM_THREADS=2", "LIBGL_ALWAYS_SOFTWARE=1", "LIBGL_DRIVERS_PATH=" + filepath.Join(lib, "dri"), "__EGL_VENDOR_LIBRARY_FILENAMES=" + filepath.Join(root, "usr/share/glvnd/egl_vendor.d/50_mesa.json"), "WINIT_UNIX_BACKEND=x11", "WINIT_X11_SCALE_FACTOR=1", "XKB_CONFIG_ROOT=" + filepath.Join(root, "usr/share/X11/xkb"), "FONTCONFIG_FILE=" + filepath.Join(tmp, "fonts.conf"), "SSL_CERT_FILE=" + filepath.Join(root, "ssl/certs.pem"), "RUST_LOG=warn"}
+	return []string{"PATH=" + filepath.Join(tmp, "helper") + ":/usr/bin:/bin", "LANG=C.UTF-8", "NSS_WRAPPER_PASSWD=" + filepath.Join(tmp, "passwd"), "NSS_WRAPPER_GROUP=" + filepath.Join(tmp, "group"), "HOME=" + filepath.Join(state, "home"), "XDG_RUNTIME_DIR=" + tmp, "TMPDIR=" + tmp, "XDG_CONFIG_HOME=" + filepath.Join(state, "config"), "XDG_DATA_HOME=" + filepath.Join(state, "data"), "XDG_CACHE_HOME=" + cache, "MESA_SHADER_CACHE_DIR=" + cache, "MESA_SHADER_CACHE_MAX_SIZE=8M", "XDG_SESSION_TYPE=x11", "DISPLAY=" + display, "XAUTHORITY=" + auth, "DBUS_SESSION_BUS_ADDRESS=unix:path=" + filepath.Join(tmp, "bus"), "ZAP_SIDE_ROOT=" + root, "GALLIUM_DRIVER=llvmpipe", "LP_NUM_THREADS=2", "LIBGL_ALWAYS_SOFTWARE=1", "LIBGL_DRIVERS_PATH=" + filepath.Join(lib, "dri"), "__EGL_VENDOR_LIBRARY_FILENAMES=" + filepath.Join(root, "usr/share/glvnd/egl_vendor.d/50_mesa.json"), "WINIT_UNIX_BACKEND=x11", "WINIT_X11_SCALE_FACTOR=1", "XKB_CONFIG_ROOT=" + filepath.Join(root, "usr/share/X11/xkb"), "FONTCONFIG_FILE=" + filepath.Join(tmp, "fonts.conf"), "SSL_CERT_FILE=" + filepath.Join(root, "ssl/certs.pem"), "RUST_LOG=warn"}
 }
 func safePath(p string) bool { return filepath.IsAbs(p) && !strings.ContainsAny(p, "\n\r\t:<'\"& ") }

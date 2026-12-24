@@ -57,10 +57,10 @@ def main():
     total = controller['size'] + manifest['size'] + sum(a['size'] for a in extras)
     if total > 128 * 1024**2:
         p.error(f'{total:,}-byte release exceeds this recipe’s conservative 128 MiB including the controller/manifest')
-    version = dict(version=config['version'], requires=['api1','screen1','panel1','files'],
+    version = dict(version=config['version'], requires=['api1','screen1','panel1','files','tmp1'],
                    min_techo5={'show':'v1.6.84'}, boards=['cronos'], binaries={'arm':controller}, manifest=manifest,
                    files={'arm':extras}, ports=config['ports'], root=config['root'], memory_mb=config['memory_mb'],
-                   disk_mb=750, api=config['api'], capabilities=config['capabilities'])
+                   disk_mb=750, tmp_mb=config['tmp_mb'], api=config['api'], capabilities=config['capabilities'])
     entry = dict(id=config['id'], name='ZapFast Echo', author='ZapFast Echo contributors',
                  summary='An independent ZapFast wrapper for TECHO5 on Echo Show 5 (2nd gen).', repo=args.repo, versions=[version])
     (out/'entry.json').write_text(json.dumps(entry, indent=2)+'\n')

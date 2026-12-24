@@ -103,6 +103,7 @@ func TestPackagedOfflinePanelSession(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	useTestCache(t)
 	go func() { ch <- screenWithTarget(ctx, a, root, state, dst) }()
 	until := time.After(25 * time.Second)
 	for {
@@ -299,6 +300,7 @@ func TestPackagedOfflinePanelSession(t *testing.T) {
 	dst.mu.Lock()
 	dst.latest = nil
 	dst.mu.Unlock()
+	useTestCache(t)
 	go func() { ch <- screenWithTarget(ctx, a, root, state, dst) }()
 	waitToolbar()
 	waitDisplay(false)

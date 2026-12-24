@@ -11,8 +11,10 @@ import (
 	"strings"
 )
 
+const runtimeCache = "runtime-0.22.2-6"
+
 func installRuntime(state, bin string) (string, error) {
-	return extractBundle(state, "runtime-0.22.2-2", filepath.Join(bin, bundle), true)
+	return extractBundle(state, runtimeCache, filepath.Join(bin, bundle), true)
 }
 
 func extractBundle(state, cache, payload string, replaceV1 bool) (string, error) {

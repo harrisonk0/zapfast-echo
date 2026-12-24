@@ -1,6 +1,6 @@
 {
   "id": "zapfast-echo",
-  "version": "0.22.2-5",
+  "version": "0.22.2-6",
   "command": [
     "zapfast-echo"
   ],
@@ -12,6 +12,7 @@
   "ports": [],
   "root": false,
   "memory_mb": 440,
+  "tmp_mb": 64,
   "api": 1,
   "capabilities": [
     "screen",

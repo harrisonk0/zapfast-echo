@@ -44,6 +44,10 @@ func screenWithTarget(ctx context.Context, a *api, root, state string, dst targe
 		return e
 	}
 	defer os.RemoveAll(tmp)
+	cache, e := cacheDir(os.Getenv("TECHO5_ADDON_TMP"))
+	if e != nil {
+		return e
+	}
 	profile := filepath.Join(state, profileName)
 	if e = privateDir(profile); e != nil {
 		return e
@@ -64,7 +68,7 @@ func screenWithTarget(ctx context.Context, a *api, root, state string, dst targe
 			return e
 		}
 	}
-	for _, d := range []string{"home", "config", "data", "cache"} {
+	for _, d := range []string{"home", "config", "data"} {
 		if e = privateDir(filepath.Join(profile, d)); e != nil {
 			return e
 		}
@@ -78,7 +82,7 @@ func screenWithTarget(ctx context.Context, a *api, root, state string, dst targe
 	}
 	defer os.Unsetenv("XAUTHORITY")
 	xkb := filepath.Join(root, "usr/share/X11/xkb")
-	font := "<?xml version=\"1.0\"?><fontconfig><dir>" + filepath.Join(root, "usr/share/fonts/truetype/dejavu") + "</dir><cachedir>" + filepath.Join(profile, "cache", "fontconfig") + "</cachedir></fontconfig>"
+	font := "<?xml version=\"1.0\"?><fontconfig><dir>" + filepath.Join(root, "usr/share/fonts/truetype/dejavu") + "</dir><cachedir>" + filepath.Join(cache, "fontconfig") + "</cachedir></fontconfig>"
 	if e = os.WriteFile(filepath.Join(tmp, "fonts.conf"), []byte(font), 0600); e != nil {
 		return e
 	}
@@ -91,7 +95,7 @@ func screenWithTarget(ctx context.Context, a *api, root, state string, dst targe
 		return e
 	}
 	defer rd.Close()
-	rootEnv := envPairs(root, profile, tmp, "", auth)
+	rootEnv := envPairs(root, profile, tmp, cache, "", auth)
 	server := startArm(root, "usr/bin/Xvfb", "-displayfd", "3", "-nolisten", "tcp", "-noreset", "-auth", auth, "-screen", "0", "960x480x24", "-xkbdir", xkb, "-fp", filepath.Join(root, "usr/share/fonts/X11/misc"))
 	server.ExtraFiles = []*os.File{wr}
 	srv, e := child(server, rootEnv, tmp)
@@ -110,7 +114,7 @@ func screenWithTarget(ctx context.Context, a *api, root, state string, dst targe
 		return errors.New("Xvfb did not allocate a display")
 	}
 	display := ":" + num
-	env := envPairs(root, profile, tmp, display, auth)
+	env := envPairs(root, profile, tmp, cache, display, auth)
 	xc, e := xgb.NewConnDisplay(display)
 	if e != nil {
 		return e

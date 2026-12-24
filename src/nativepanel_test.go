@@ -53,6 +53,7 @@ func TestEchoTapNativePanel(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 24*time.Second)
 	defer cancel()
 	session := make(chan error, 1)
+	useTestCache(t)
 	go func() { session <- screenWithTarget(ctx, a, root, state, dst) }()
 	defer func() {
 		cancel()
