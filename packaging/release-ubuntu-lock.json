@@ -1,0 +1,868 @@
+{
+  "snapshot": "20261224T070000Z",
+  "ubuntu_debs": [
+    {
+      "Package": "at-spi2-core",
+      "Version": "2.52.0-1build1",
+      "Architecture": "arm64",
+      "filename": "at-spi2-core_2.52.0-1build1_arm64.deb",
+      "sha256": "7ba62c0df9d56b1f196ba8483f7062eded873e286a4ce249586d7258ccab489a"
+    },
+    {
+      "Package": "ca-certificates",
+      "Version": "20261130ubuntu0.24.04.1",
+      "Architecture": "all",
+      "filename": "ca-certificates_20261130ubuntu0.24.04.1_all.deb",
+      "sha256": "6feae1120bdccd6ed2c8895b965f83868e6d9bbe02ea95a37c1546ac86608364"
+    },
+    {
+      "Package": "dbus-bin",
+      "Version": "1.14.10-4ubuntu4.2",
+      "Architecture": "arm64",
+      "Source": "dbus",
+      "filename": "dbus-bin_1.14.10-4ubuntu4.2_arm64.deb",
+      "sha256": "5a3e59f6dbb60071fa4c1ff057ec274d9a181a63a8b1cf9aafd0ba574c189e77"
+    },
+    {
+      "Package": "dbus-daemon",
+      "Version": "1.14.10-4ubuntu4.2",
+      "Architecture": "arm64",
+      "Source": "dbus",
+      "filename": "dbus-daemon_1.14.10-4ubuntu4.2_arm64.deb",
+      "sha256": "c0d652cdd7b367cfdaa857b6a19528d1148f7cc6bb499e192ec4c7bdaf15a0ef"
+    },
+    {
+      "Package": "fontconfig",
+      "Version": "2.15.0-1.1ubuntu2",
+      "Architecture": "arm64",
+      "filename": "fontconfig_2.15.0-1.1ubuntu2_arm64.deb",
+      "sha256": "75ea910f583cfff0c9c4464ca53aeecbc15b7b98f39f47f1d6cfc57b53ce928a"
+    },
+    {
+      "Package": "fonts-dejavu-core",
+      "Version": "2.37-8",
+      "Architecture": "all",
+      "Source": "fonts-dejavu",
+      "filename": "fonts-dejavu-core_2.37-8_all.deb",
+      "sha256": "40049660c194f3b8a2541fc7369efebb10e9f94bdac836a2f38fafedd10fa73a"
+    },
+    {
+      "Package": "fonts-dejavu-mono",
+      "Version": "2.37-8",
+      "Architecture": "all",
+      "Source": "fonts-dejavu",
+      "filename": "fonts-dejavu-mono_2.37-8_all.deb",
+      "sha256": "8a599d6553307db7ecb795d2f0e5a301e03234afc75c7358b0ba43466454c89a"
+    },
+    {
+      "Package": "gnome-keyring",
+      "Version": "46.1-2ubuntu0.2",
+      "Architecture": "arm64",
+      "filename": "gnome-keyring_46.1-2ubuntu0.2_arm64.deb",
+      "sha256": "140ab14420090a695d2cd1cfe36259f97c8c147aa76c5a0f5ad927d2e8480e21"
+    },
+    {
+      "Package": "libapparmor1",
+      "Version": "4.0.1really4.0.1-0ubuntu0.24.04.9",
+      "Architecture": "arm64",
+      "Source": "apparmor",
+      "filename": "libapparmor1_4.0.1really4.0.1-0ubuntu0.24.04.9_arm64.deb",
+      "sha256": "4af41833a547112a434bf5f9f83ca9607f8b1cd981197e5b2b14e5bf4c58b820"
+    },
+    {
+      "Package": "libasound2t64",
+      "Version": "1.2.11-1ubuntu0.6",
+      "Architecture": "arm64",
+      "Source": "alsa-lib",
+      "filename": "libasound2t64_1.2.11-1ubuntu0.6_arm64.deb",
+      "sha256": "6253cd8fa1c83fc5c87352c57f2e77fc8545a2d2780b0d467538451977e701f8"
+    },
+    {
+      "Package": "libasyncns0",
+      "Version": "0.8-6build4",
+      "Architecture": "arm64",
+      "Source": "libasyncns",
+      "filename": "libasyncns0_0.8-6build4_arm64.deb",
+      "sha256": "acda11529a3bdc32961cec888060417d835be9626b00ab8f34607f7935cda11f"
+    },
+    {
+      "Package": "libatspi2.0-0t64",
+      "Version": "2.52.0-1build1",
+      "Architecture": "arm64",
+      "Source": "at-spi2-core",
+      "filename": "libatspi2.0-0t64_2.52.0-1build1_arm64.deb",
+      "sha256": "c65f137507a665c969f9d158c8f63188b308037e66b48bca85ea2e7cf31bb84e"
+    },
+    {
+      "Package": "libaudit1",
+      "Version": "1:3.1.2-2.1ubuntu0.1",
+      "Architecture": "arm64",
+      "Source": "audit",
+      "filename": "libaudit1_1%3a3.1.2-2.1ubuntu0.1_arm64.deb",
+      "sha256": "0230419be4e85736d7bb45f981f08d1eb62cd9c37f386bccec6d6a42a882a56d"
+    },
+    {
+      "Package": "libblkid1",
+      "Version": "2.39.3-9ubuntu6.7",
+      "Architecture": "arm64",
+      "Source": "util-linux",
+      "filename": "libblkid1_2.39.3-9ubuntu6.7_arm64.deb",
+      "sha256": "9ed2e840b3d76ff446f0cf5a8718752b35af61341894f243fde2a9e30c196824"
+    },
+    {
+      "Package": "libbrotli1",
+      "Version": "1.1.0-2ubuntu0.1",
+      "Architecture": "arm64",
+      "Source": "brotli",
+      "filename": "libbrotli1_1.1.0-2ubuntu0.1_arm64.deb",
+      "sha256": "911411fb6fdfb4ab91dd4242f5a0a5e1f47b38e003a25c8dc7730238cb323e18"
+    },
+    {
+      "Package": "libbsd0",
+      "Version": "0.12.1-1build1.1",
+      "Architecture": "arm64",
+      "Source": "libbsd",
+      "filename": "libbsd0_0.12.1-1build1.1_arm64.deb",
+      "sha256": "cdf9ff601244e64482584d9d9b98aa54a573c081ab5956227c737307196c1ce3"
+    },
+    {
+      "Package": "libbz2-1.0",
+      "Version": "1.0.8-5.1ubuntu0.1",
+      "Architecture": "arm64",
+      "Source": "bzip2",
+      "filename": "libbz2-1.0_1.0.8-5.1ubuntu0.1_arm64.deb",
+      "sha256": "1a92811105f89bf948a629de99715ef23941ef93c901e0942883029069db3f94"
+    },
+    {
+      "Package": "libc6",
+      "Version": "2.39-0ubuntu8.14",
+      "Architecture": "arm64",
+      "Source": "glibc",
+      "filename": "libc6_2.39-0ubuntu8.14_arm64.deb",
+      "sha256": "c19b04f568eb86e020b2f5e6726e4c6a28409855fbc0eacd9bdaa9e43be92c2c"
+    },
+    {
+      "Package": "libcap-ng0",
+      "Version": "0.8.4-2build2",
+      "Architecture": "arm64",
+      "Source": "libcap-ng",
+      "filename": "libcap-ng0_0.8.4-2build2_arm64.deb",
+      "sha256": "ffaaedcfab1d1cc48997f09e88b6664f2cc7cba1c7e15bf1078084f512697d4d"
+    },
+    {
+      "Package": "libcap2",
+      "Version": "1:2.66-5ubuntu2.4",
+      "Architecture": "arm64",
+      "filename": "libcap2_1%3a2.66-5ubuntu2.4_arm64.deb",
+      "sha256": "3c4459762b9ee61c773209bc45db1ca7cf34e1254cc047260d309a8db11b3490"
+    },
+    {
+      "Package": "libdbus-1-3",
+      "Version": "1.14.10-4ubuntu4.2",
+      "Architecture": "arm64",
+      "Source": "dbus",
+      "filename": "libdbus-1-3_1.14.10-4ubuntu4.2_arm64.deb",
+      "sha256": "a440696467ae23abaeb0454b296070261c619fe2e698509dff6062aeecc4965b"
+    },
+    {
+      "Package": "libdrm-amdgpu1",
+      "Version": "2.4.125-1ubuntu0.1~24.04.2",
+      "Architecture": "arm64",
+      "Source": "libdrm",
+      "filename": "libdrm-amdgpu1_2.4.125-1ubuntu0.1~24.04.2_arm64.deb",
+      "sha256": "23bb606aca9a17029962779491dd3447795d27bfe823d926adb6885ca20840a7"
+    },
+    {
+      "Package": "libdrm2",
+      "Version": "2.4.125-1ubuntu0.1~24.04.2",
+      "Architecture": "arm64",
+      "Source": "libdrm",
+      "filename": "libdrm2_2.4.125-1ubuntu0.1~24.04.2_arm64.deb",
+      "sha256": "6ed8a3f9da5fdc36a289503341a608c21fb33b77acf1604c83265c3f70ca9018"
+    },
+    {
+      "Package": "libedit2",
+      "Version": "3.1-20230828-1build1",
+      "Architecture": "arm64",
+      "Source": "libedit",
+      "filename": "libedit2_3.1-20230828-1build1_arm64.deb",
+      "sha256": "cf642fec16d86517e0e715520c3a7cdaee650e7ae8a4993f82d0e1e7a5883efb"
+    },
+    {
+      "Package": "libegl-mesa0",
+      "Version": "25.2.8-0ubuntu0.24.04.5",
+      "Architecture": "arm64",
+      "Source": "mesa",
+      "filename": "libegl-mesa0_25.2.8-0ubuntu0.24.04.5_arm64.deb",
+      "sha256": "b9bd6b33f63975a33850d55b5dbebec01159700413ca5835f0cd01ce6a647f7d"
+    },
+    {
+      "Package": "libegl1",
+      "Version": "1.7.0-1build1",
+      "Architecture": "arm64",
+      "Source": "libglvnd",
+      "filename": "libegl1_1.7.0-1build1_arm64.deb",
+      "sha256": "8813f4435c06abab54272e929cf8682b5b01a763abe29cb26b328922e4b081f9"
+    },
+    {
+      "Package": "libelf1t64",
+      "Version": "0.190-1.1ubuntu0.2",
+      "Architecture": "arm64",
+      "Source": "elfutils",
+      "filename": "libelf1t64_0.190-1.1ubuntu0.2_arm64.deb",
+      "sha256": "10ea480f1dffd40caf87639a0685d5b6a99dbb1649d4f2326cc1c1b21a320a50"
+    },
+    {
+      "Package": "libexpat1",
+      "Version": "2.6.1-2ubuntu0.9",
+      "Architecture": "arm64",
+      "Source": "expat",
+      "filename": "libexpat1_2.6.1-2ubuntu0.9_arm64.deb",
+      "sha256": "347e373112ef9d55394e8cc260a2a0c10e869d85e213373e86e652e37f3fb39d"
+    },
+    {
+      "Package": "libffi8",
+      "Version": "3.4.6-1build1",
+      "Architecture": "arm64",
+      "Source": "libffi",
+      "filename": "libffi8_3.4.6-1build1_arm64.deb",
+      "sha256": "a4d4607144bc599328a913d7312761fd8f4a650d67c7d5058f1f3667d771d37c"
+    },
+    {
+      "Package": "libflac12t64",
+      "Version": "1.4.3+ds-2.1ubuntu2",
+      "Architecture": "arm64",
+      "Source": "flac",
+      "filename": "libflac12t64_1.4.3+ds-2.1ubuntu2_arm64.deb",
+      "sha256": "9738c071c167b2baa8dd1a509d85076150108953a1429de839280f87b0b01b83"
+    },
+    {
+      "Package": "libfontconfig1",
+      "Version": "2.15.0-1.1ubuntu2",
+      "Architecture": "arm64",
+      "Source": "fontconfig",
+      "filename": "libfontconfig1_2.15.0-1.1ubuntu2_arm64.deb",
+      "sha256": "4df2aefa7395140499033b339a96164925f1fd3039df52669b87acb6bec20f19"
+    },
+    {
+      "Package": "libfontenc1",
+      "Version": "1:1.1.8-1build1",
+      "Architecture": "arm64",
+      "Source": "libfontenc",
+      "filename": "libfontenc1_1%3a1.1.8-1build1_arm64.deb",
+      "sha256": "5d021e7c79fcde0c3940fe1765e54cf483782b03f06563795b056df8fccd9a4b"
+    },
+    {
+      "Package": "libfreetype6",
+      "Version": "2.13.2+dfsg-1ubuntu0.2",
+      "Architecture": "arm64",
+      "Source": "freetype",
+      "filename": "libfreetype6_2.13.2+dfsg-1ubuntu0.2_arm64.deb",
+      "sha256": "d334b74c57a7c7b7847c1851161ead832a66e4160cf8393bbd142bd3864ee75e"
+    },
+    {
+      "Package": "libgbm1",
+      "Version": "25.2.8-0ubuntu0.24.04.5",
+      "Architecture": "arm64",
+      "Source": "mesa",
+      "filename": "libgbm1_25.2.8-0ubuntu0.24.04.5_arm64.deb",
+      "sha256": "40e1967e56bcc69bcb0443bb0f4e0fae9991a272b566c78364c712dcd9be0a26"
+    },
+    {
+      "Package": "libgcc-s1",
+      "Version": "14.2.0-4ubuntu2~24.04.2",
+      "Architecture": "arm64",
+      "Source": "gcc-14",
+      "filename": "libgcc-s1_14.2.0-4ubuntu2~24.04.2_arm64.deb",
+      "sha256": "4523d90c86019f5c8c2306694e9406af7e52c77b4ec49712e6a289206bbfd26f"
+    },
+    {
+      "Package": "libgck-1-0",
+      "Version": "3.41.2-1build3",
+      "Architecture": "arm64",
+      "Source": "gcr",
+      "filename": "libgck-1-0_3.41.2-1build3_arm64.deb",
+      "sha256": "2a6bdd4771f3c7e8323fedd84db72f9542cc217fa1af41f7d4f79a8b2d6bfc49"
+    },
+    {
+      "Package": "libgcr-base-3-1",
+      "Version": "3.41.2-1build3",
+      "Architecture": "arm64",
+      "Source": "gcr",
+      "filename": "libgcr-base-3-1_3.41.2-1build3_arm64.deb",
+      "sha256": "7026810ade89b62dab73012c4d9e02c37f64aef54134496b0e291e912ce6f763"
+    },
+    {
+      "Package": "libgcrypt20",
+      "Version": "1.10.3-2ubuntu0.2",
+      "Architecture": "arm64",
+      "filename": "libgcrypt20_1.10.3-2ubuntu0.2_arm64.deb",
+      "sha256": "ee18187ed456e97171adbbf116c9ddc303134e2dc4183d89dec44dcad75c80fe"
+    },
+    {
+      "Package": "libgl1-mesa-dri",
+      "Version": "25.2.8-0ubuntu0.24.04.5",
+      "Architecture": "arm64",
+      "Source": "mesa",
+      "filename": "libgl1-mesa-dri_25.2.8-0ubuntu0.24.04.5_arm64.deb",
+      "sha256": "00e838b0c68f3c390469d72f0cbe7869926226d88ada87456749cc966394503d"
+    },
+    {
+      "Package": "libgl1",
+      "Version": "1.7.0-1build1",
+      "Architecture": "arm64",
+      "Source": "libglvnd",
+      "filename": "libgl1_1.7.0-1build1_arm64.deb",
+      "sha256": "8b2478bdeaf7a13d3c3b993f0238ac74640ab5a623b9d2645ebf6f1336c9881b"
+    },
+    {
+      "Package": "libglib2.0-0t64",
+      "Version": "2.80.0-6ubuntu3.10",
+      "Architecture": "arm64",
+      "Source": "glib2.0",
+      "filename": "libglib2.0-0t64_2.80.0-6ubuntu3.10_arm64.deb",
+      "sha256": "2bfe91a671013e938cdf228f87ea98123a93b328c0ab7654388c04a285e438b5"
+    },
+    {
+      "Package": "libglvnd0",
+      "Version": "1.7.0-1build1",
+      "Architecture": "arm64",
+      "Source": "libglvnd",
+      "filename": "libglvnd0_1.7.0-1build1_arm64.deb",
+      "sha256": "3d0c30187bb5f0993b42cc9af94abfc42098451503fbde23d51fd152c4b7ff7e"
+    },
+    {
+      "Package": "libglx-mesa0",
+      "Version": "25.2.8-0ubuntu0.24.04.5",
+      "Architecture": "arm64",
+      "Source": "mesa",
+      "filename": "libglx-mesa0_25.2.8-0ubuntu0.24.04.5_arm64.deb",
+      "sha256": "95f5f888ccd6ada86b01ed30ed821bb3cb847c88f1ca79367da2f81c1c7b0512"
+    },
+    {
+      "Package": "libglx0",
+      "Version": "1.7.0-1build1",
+      "Architecture": "arm64",
+      "Source": "libglvnd",
+      "filename": "libglx0_1.7.0-1build1_arm64.deb",
+      "sha256": "830625e5a00b176afcc47742cd2b123c74555afd58da91f6bc7e68f0781b684a"
+    },
+    {
+      "Package": "libgpg-error0",
+      "Version": "1.47-3build2.1",
+      "Architecture": "arm64",
+      "Source": "libgpg-error",
+      "filename": "libgpg-error0_1.47-3build2.1_arm64.deb",
+      "sha256": "cb14ae76d098421ee58c0b6796ce836a9fd386fa4824894a029089062b485b09"
+    },
+    {
+      "Package": "libicu74",
+      "Version": "74.2-1ubuntu3.3",
+      "Architecture": "arm64",
+      "Source": "icu",
+      "filename": "libicu74_74.2-1ubuntu3.3_arm64.deb",
+      "sha256": "a5abce487148a526b674ada9f9e01506055d5f66ff3dcc540cb0c507d8cd1b73"
+    },
+    {
+      "Package": "libllvm20",
+      "Version": "1:20.1.2-0ubuntu1~24.04.3",
+      "Architecture": "arm64",
+      "Source": "llvm-toolchain-20",
+      "filename": "libllvm20_1%3a20.1.2-0ubuntu1~24.04.3_arm64.deb",
+      "sha256": "ce47263e73c09528971c86cb14239fdf1dd38f1024a005fd634e38237fe0f054"
+    },
+    {
+      "Package": "liblz4-1",
+      "Version": "1.9.4-1build1.1",
+      "Architecture": "arm64",
+      "Source": "lz4",
+      "filename": "liblz4-1_1.9.4-1build1.1_arm64.deb",
+      "sha256": "65ab8cfe4aeb8205ef4f980500d2c8cb397cb49901ef12efad59f4ed7685cbe0"
+    },
+    {
+      "Package": "liblzma5",
+      "Version": "5.6.1+really5.4.5-1ubuntu0.4",
+      "Architecture": "arm64",
+      "Source": "xz-utils",
+      "filename": "liblzma5_5.6.1+really5.4.5-1ubuntu0.4_arm64.deb",
+      "sha256": "a1b42103a0fcf3264c3a124cf20ed89d593b8e27dfb6e05e71a0fe7504da827b"
+    },
+    {
+      "Package": "libmd0",
+      "Version": "1.1.0-2build1.1",
+      "Architecture": "arm64",
+      "Source": "libmd",
+      "filename": "libmd0_1.1.0-2build1.1_arm64.deb",
+      "sha256": "c28583825f7191cdc8b6b71c6150e2cbfc29616d6570680e5284fabc19765ea5"
+    },
+    {
+      "Package": "libmount1",
+      "Version": "2.39.3-9ubuntu6.7",
+      "Architecture": "arm64",
+      "Source": "util-linux",
+      "filename": "libmount1_2.39.3-9ubuntu6.7_arm64.deb",
+      "sha256": "f388b5dff9b87278b947c3384106e36d39810b66a2f1c79ec1e07fed8ad83886"
+    },
+    {
+      "Package": "libmp3lame0",
+      "Version": "3.100-6build1",
+      "Architecture": "arm64",
+      "Source": "lame",
+      "filename": "libmp3lame0_3.100-6build1_arm64.deb",
+      "sha256": "a12e5e953294f424fba8a9fa0c47e081a0216150b277c4b02da1468d4b78507f"
+    },
+    {
+      "Package": "libmpg123-0t64",
+      "Version": "1.32.5-1ubuntu1.1",
+      "Architecture": "arm64",
+      "Source": "mpg123",
+      "filename": "libmpg123-0t64_1.32.5-1ubuntu1.1_arm64.deb",
+      "sha256": "7f78498103c42cebe15f1283fb2dd98286069a59f29aca4de372bc98f70d06d2"
+    },
+    {
+      "Package": "libnss-wrapper",
+      "Version": "1.1.15-2",
+      "Architecture": "arm64",
+      "Source": "nss-wrapper",
+      "filename": "libnss-wrapper_1.1.15-2_arm64.deb",
+      "sha256": "ae932f3d99cebd9a037b5859cc0df6825513d50d96c024d0ee568729811e7bb7"
+    },
+    {
+      "Package": "libogg0",
+      "Version": "1.3.5-3build1",
+      "Architecture": "arm64",
+      "Source": "libogg",
+      "filename": "libogg0_1.3.5-3build1_arm64.deb",
+      "sha256": "ed92eb736754ccdea645db7a12734961d2e686369f4fb4c070126b70462b02e1"
+    },
+    {
+      "Package": "libopus0",
+      "Version": "1.4-1build1",
+      "Architecture": "arm64",
+      "Source": "opus",
+      "filename": "libopus0_1.4-1build1_arm64.deb",
+      "sha256": "9e0b07689ce79772e62f8d4d1849bde1b1fc5b041bef85b791b61d7e3fee0ff7"
+    },
+    {
+      "Package": "libp11-kit0",
+      "Version": "0.25.3-4ubuntu2.2",
+      "Architecture": "arm64",
+      "Source": "p11-kit",
+      "filename": "libp11-kit0_0.25.3-4ubuntu2.2_arm64.deb",
+      "sha256": "5c325f0354b6d347cbc97bce69e4efafacb11a685a0ac6fc271c1d52e6e8590c"
+    },
+    {
+      "Package": "libpcre2-8-0",
+      "Version": "10.42-4ubuntu2.2",
+      "Architecture": "arm64",
+      "Source": "pcre2",
+      "filename": "libpcre2-8-0_10.42-4ubuntu2.2_arm64.deb",
+      "sha256": "3209171ab2f528843351af0cb51fced4eab5b5f3456f3f2b025c40bec70bf7a0"
+    },
+    {
+      "Package": "libpipewire-0.3-0t64",
+      "Version": "1.0.5-1ubuntu3.3",
+      "Architecture": "arm64",
+      "Source": "pipewire",
+      "filename": "libpipewire-0.3-0t64_1.0.5-1ubuntu3.3_arm64.deb",
+      "sha256": "2be10a9a87efa3d4456ca178a89673db79e4258bc52935fdea204434caacd252"
+    },
+    {
+      "Package": "libpixman-1-0",
+      "Version": "0.42.2-1build1",
+      "Architecture": "arm64",
+      "Source": "pixman",
+      "filename": "libpixman-1-0_0.42.2-1build1_arm64.deb",
+      "sha256": "81065c180e30302950a1bd39428d335797126ef89dc2922f89216678720d4eca"
+    },
+    {
+      "Package": "libpng16-16t64",
+      "Version": "1.6.43-5ubuntu0.7",
+      "Architecture": "arm64",
+      "Source": "libpng1.6",
+      "filename": "libpng16-16t64_1.6.43-5ubuntu0.7_arm64.deb",
+      "sha256": "6e724abe81e94ff73d9b28b545a13329c0b7e4ea6fd8022ecbcd2b3492d0117d"
+    },
+    {
+      "Package": "libpulse0",
+      "Version": "1:16.1+dfsg1-2ubuntu10.1",
+      "Architecture": "arm64",
+      "Source": "pulseaudio",
+      "filename": "libpulse0_1%3a16.1+dfsg1-2ubuntu10.1_arm64.deb",
+      "sha256": "863bf58ca712b687873c9f57bac2968555b0f1bcdeeb79265da4130d0102fea3"
+    },
+    {
+      "Package": "libselinux1",
+      "Version": "3.5-2ubuntu2.1",
+      "Architecture": "arm64",
+      "Source": "libselinux",
+      "filename": "libselinux1_3.5-2ubuntu2.1_arm64.deb",
+      "sha256": "56630c4f009754e76808bf755072e634f8785a4dfbc8b1445213149e682f1502"
+    },
+    {
+      "Package": "libsensors5",
+      "Version": "1:3.6.0-9build1",
+      "Architecture": "arm64",
+      "Source": "lm-sensors",
+      "filename": "libsensors5_1%3a3.6.0-9build1_arm64.deb",
+      "sha256": "62df0293b46a8bf8b9ae8e63bd0286176738673f55eee15e78c3e4d2d15505b6"
+    },
+    {
+      "Package": "libsndfile1",
+      "Version": "1.2.2-1ubuntu5.24.04.3",
+      "Architecture": "arm64",
+      "Source": "libsndfile",
+      "filename": "libsndfile1_1.2.2-1ubuntu5.24.04.3_arm64.deb",
+      "sha256": "af82c68f2de18bf3d63a384bfab18d292c087b089ca3963fa4d4a2cca522f786"
+    },
+    {
+      "Package": "libstdc++6",
+      "Version": "14.2.0-4ubuntu2~24.04.2",
+      "Architecture": "arm64",
+      "Source": "gcc-14",
+      "filename": "libstdc++6_14.2.0-4ubuntu2~24.04.2_arm64.deb",
+      "sha256": "6ddb542639adfbdc851585c20e6bf26c3df8ef5d05f250859fff0d2892348d20"
+    },
+    {
+      "Package": "libsystemd0",
+      "Version": "255.4-1ubuntu8.19",
+      "Architecture": "arm64",
+      "Source": "systemd",
+      "filename": "libsystemd0_255.4-1ubuntu8.19_arm64.deb",
+      "sha256": "e31335e465b7663df4f50c1b639bfff01a704ab2a030a25169be9ba2f05f4780"
+    },
+    {
+      "Package": "libtinfo6",
+      "Version": "6.4+20240113-1ubuntu2.2",
+      "Architecture": "arm64",
+      "Source": "ncurses",
+      "filename": "libtinfo6_6.4+20240113-1ubuntu2.2_arm64.deb",
+      "sha256": "00570dce13bd89b31e4f433001fb0a55436e57a76370afbae6c5ac491b3dd3e9"
+    },
+    {
+      "Package": "libunwind8",
+      "Version": "1.6.2-3build1.1",
+      "Architecture": "arm64",
+      "Source": "libunwind",
+      "filename": "libunwind8_1.6.2-3build1.1_arm64.deb",
+      "sha256": "26f2bf9c0d9b42d8230aa2c070076054b0ed06519bb9141c05a9c3164732fef1"
+    },
+    {
+      "Package": "libvorbis0a",
+      "Version": "1.3.7-1build3",
+      "Architecture": "arm64",
+      "Source": "libvorbis",
+      "filename": "libvorbis0a_1.3.7-1build3_arm64.deb",
+      "sha256": "e21bd74f3bf593b4697f77c6b52bfbd34cb5dfc5ed5f115545d31e43599c1ef8"
+    },
+    {
+      "Package": "libvorbisenc2",
+      "Version": "1.3.7-1build3",
+      "Architecture": "arm64",
+      "Source": "libvorbis",
+      "filename": "libvorbisenc2_1.3.7-1build3_arm64.deb",
+      "sha256": "a6ab660d303d44fbf040c07816a7072a40240d1639c37f6246624dba8d28407a"
+    },
+    {
+      "Package": "libwayland-client0",
+      "Version": "1.22.0-2.1build1",
+      "Architecture": "arm64",
+      "Source": "wayland",
+      "filename": "libwayland-client0_1.22.0-2.1build1_arm64.deb",
+      "sha256": "f1d258e71fd42820cbc7ddd0cae3ae0b928e27b46e0b63877caa6affbe653752"
+    },
+    {
+      "Package": "libx11-6",
+      "Version": "2:1.8.7-1ubuntu0.1",
+      "Architecture": "arm64",
+      "Source": "libx11",
+      "filename": "libx11-6_2%3a1.8.7-1ubuntu0.1_arm64.deb",
+      "sha256": "57f0bee78ea23caa31520a565fb12fcbea1ee5ecfd4f2055f12dd0ac3698f439"
+    },
+    {
+      "Package": "libx11-xcb1",
+      "Version": "2:1.8.7-1ubuntu0.1",
+      "Architecture": "arm64",
+      "Source": "libx11",
+      "filename": "libx11-xcb1_2%3a1.8.7-1ubuntu0.1_arm64.deb",
+      "sha256": "07eda00a142945e2da4e8e122323ec44c295588398657d1e26f9a1ee2817f5d9"
+    },
+    {
+      "Package": "libxau6",
+      "Version": "1:1.0.9-1build6",
+      "Architecture": "arm64",
+      "Source": "libxau",
+      "filename": "libxau6_1%3a1.0.9-1build6_arm64.deb",
+      "sha256": "348d0732ff9571f95d6ff18373a93e827bfe00474d792ef5e9071e6dd618605c"
+    },
+    {
+      "Package": "libxcb-dri3-0",
+      "Version": "1.15-1ubuntu2",
+      "Architecture": "arm64",
+      "Source": "libxcb",
+      "filename": "libxcb-dri3-0_1.15-1ubuntu2_arm64.deb",
+      "sha256": "5c356f1b46a4756fc829083b718c6028bade7caec5f55956e30ebb4321ef0968"
+    },
+    {
+      "Package": "libxcb-glx0",
+      "Version": "1.15-1ubuntu2",
+      "Architecture": "arm64",
+      "Source": "libxcb",
+      "filename": "libxcb-glx0_1.15-1ubuntu2_arm64.deb",
+      "sha256": "d13b3f909e0cc478408e86eee1acc7e90b25f782feee8872e3a9c4f3e24e8e9e"
+    },
+    {
+      "Package": "libxcb-present0",
+      "Version": "1.15-1ubuntu2",
+      "Architecture": "arm64",
+      "Source": "libxcb",
+      "filename": "libxcb-present0_1.15-1ubuntu2_arm64.deb",
+      "sha256": "e36f016e2407868fd9f416780d7783529e060d608e6043924cc99dde88b783de"
+    },
+    {
+      "Package": "libxcb-randr0",
+      "Version": "1.15-1ubuntu2",
+      "Architecture": "arm64",
+      "Source": "libxcb",
+      "filename": "libxcb-randr0_1.15-1ubuntu2_arm64.deb",
+      "sha256": "d1dc1d06b42da9a332274e34121ff57c6f6c1c155e4fe726c652f80f392ed419"
+    },
+    {
+      "Package": "libxcb-render0",
+      "Version": "1.15-1ubuntu2",
+      "Architecture": "arm64",
+      "Source": "libxcb",
+      "filename": "libxcb-render0_1.15-1ubuntu2_arm64.deb",
+      "sha256": "de6dafb552bab55a848b4017087eb0d9ce25fc0e1fd083a4fca5f71de9058934"
+    },
+    {
+      "Package": "libxcb-shape0",
+      "Version": "1.15-1ubuntu2",
+      "Architecture": "arm64",
+      "Source": "libxcb",
+      "filename": "libxcb-shape0_1.15-1ubuntu2_arm64.deb",
+      "sha256": "678a611d3181c6bb72a9cd003d55e46a2491763f897c32e7712032635b62cc48"
+    },
+    {
+      "Package": "libxcb-shm0",
+      "Version": "1.15-1ubuntu2",
+      "Architecture": "arm64",
+      "Source": "libxcb",
+      "filename": "libxcb-shm0_1.15-1ubuntu2_arm64.deb",
+      "sha256": "1d3f59159910a43ec798a0bf467ca2f78d1f9e1351ac04fb8d3db8469d4a516c"
+    },
+    {
+      "Package": "libxcb-sync1",
+      "Version": "1.15-1ubuntu2",
+      "Architecture": "arm64",
+      "Source": "libxcb",
+      "filename": "libxcb-sync1_1.15-1ubuntu2_arm64.deb",
+      "sha256": "9886f3632d9242c0b5a0235e663455d8a25746b3006bd9f8b4d809f06d757515"
+    },
+    {
+      "Package": "libxcb-xfixes0",
+      "Version": "1.15-1ubuntu2",
+      "Architecture": "arm64",
+      "Source": "libxcb",
+      "filename": "libxcb-xfixes0_1.15-1ubuntu2_arm64.deb",
+      "sha256": "c0842d78979b8c6b904f0fa2049647733a7da7985fbbc6825d0cc071804e4085"
+    },
+    {
+      "Package": "libxcb-xkb1",
+      "Version": "1.15-1ubuntu2",
+      "Architecture": "arm64",
+      "Source": "libxcb",
+      "filename": "libxcb-xkb1_1.15-1ubuntu2_arm64.deb",
+      "sha256": "e559534b89be9518f9eca70c111ace3eb3d21cc37aa5266754873122a8bd8e71"
+    },
+    {
+      "Package": "libxcb1",
+      "Version": "1.15-1ubuntu2",
+      "Architecture": "arm64",
+      "Source": "libxcb",
+      "filename": "libxcb1_1.15-1ubuntu2_arm64.deb",
+      "sha256": "5483e5d19bbfa28e961d951645944e7763e943262ac17e216b2870d83597f319"
+    },
+    {
+      "Package": "libxcursor1",
+      "Version": "1:1.2.1-1build1",
+      "Architecture": "arm64",
+      "Source": "libxcursor",
+      "filename": "libxcursor1_1%3a1.2.1-1build1_arm64.deb",
+      "sha256": "c059273cab51ca26f4776ce169dbfa8d4a442ea15fd1e478b0683156eb430e6b"
+    },
+    {
+      "Package": "libxdmcp6",
+      "Version": "1:1.1.3-0ubuntu6",
+      "Architecture": "arm64",
+      "Source": "libxdmcp",
+      "filename": "libxdmcp6_1%3a1.1.3-0ubuntu6_arm64.deb",
+      "sha256": "6b96dbbae4e515ac8f32d6dacfcb6afd1266118400a85ae7cb3f887895017f53"
+    },
+    {
+      "Package": "libxext6",
+      "Version": "2:1.3.4-1build2",
+      "Architecture": "arm64",
+      "Source": "libxext",
+      "filename": "libxext6_2%3a1.3.4-1build2_arm64.deb",
+      "sha256": "1140abacd8d23cb83cc63fb9aebb15a201e2dddbf5ca79fd999c0cbd181d0088"
+    },
+    {
+      "Package": "libxfixes3",
+      "Version": "1:6.0.0-2build1",
+      "Architecture": "arm64",
+      "Source": "libxfixes",
+      "filename": "libxfixes3_1%3a6.0.0-2build1_arm64.deb",
+      "sha256": "884fc6560c5a8bc91fb6b7d067f557d8088ccee86ad1974b6a57085ac121e8de"
+    },
+    {
+      "Package": "libxfont2",
+      "Version": "1:2.0.6-1+deb13u1build0.24.04.2",
+      "Architecture": "arm64",
+      "Source": "libxfont",
+      "filename": "libxfont2_1%3a2.0.6-1+deb13u1build0.24.04.2_arm64.deb",
+      "sha256": "64635511de505f71c7f80f0d0c6cb2c08ed02bd22884f9c7794a8707f6cf88c3"
+    },
+    {
+      "Package": "libxi6",
+      "Version": "2:1.8.1-1ubuntu0.2",
+      "Architecture": "arm64",
+      "Source": "libxi",
+      "filename": "libxi6_2%3a1.8.1-1ubuntu0.2_arm64.deb",
+      "sha256": "506bd27019c4a3b17f6454f48a33d1c913c3dff5fe6c1e9db6020ec2e03d6f14"
+    },
+    {
+      "Package": "libxinerama1",
+      "Version": "2:1.1.4-3build1",
+      "Architecture": "arm64",
+      "Source": "libxinerama",
+      "filename": "libxinerama1_2%3a1.1.4-3build1_arm64.deb",
+      "sha256": "d93a71ccaced2ccac4efb25c23238ceee7b4fc352118f105a1265be7b55c638b"
+    },
+    {
+      "Package": "libxkbcommon-x11-0",
+      "Version": "1.6.0-1build1",
+      "Architecture": "arm64",
+      "Source": "libxkbcommon",
+      "filename": "libxkbcommon-x11-0_1.6.0-1build1_arm64.deb",
+      "sha256": "350c788f4d34aee330e2065288d607b356d207f3be4256d95975cf99a5920f2e"
+    },
+    {
+      "Package": "libxkbcommon0",
+      "Version": "1.6.0-1build1",
+      "Architecture": "arm64",
+      "Source": "libxkbcommon",
+      "filename": "libxkbcommon0_1.6.0-1build1_arm64.deb",
+      "sha256": "4ef68b9d56971a3119f40684f52a200be5c7c1bf8c5ef430a2d502e910bf8b61"
+    },
+    {
+      "Package": "libxkbfile1",
+      "Version": "1:1.1.0-1build4",
+      "Architecture": "arm64",
+      "Source": "libxkbfile",
+      "filename": "libxkbfile1_1%3a1.1.0-1build4_arm64.deb",
+      "sha256": "da7d27f330c0ab544ca9990de267defb909bd01f2362d8b02bcd581a4b8689d2"
+    },
+    {
+      "Package": "libxml2",
+      "Version": "2.9.14+dfsg-1.3ubuntu3.10",
+      "Architecture": "arm64",
+      "filename": "libxml2_2.9.14+dfsg-1.3ubuntu3.10_arm64.deb",
+      "sha256": "a80d5bb7f41abae8cf3bd822672f732bd91eef8f2fabdadec3beab02acd1ca01"
+    },
+    {
+      "Package": "libxrandr2",
+      "Version": "2:1.5.2-2build1",
+      "Architecture": "arm64",
+      "Source": "libxrandr",
+      "filename": "libxrandr2_2%3a1.5.2-2build1_arm64.deb",
+      "sha256": "7470632764f1fde987e760850c2be58973e265f41b2bb8015c415d247898d2c4"
+    },
+    {
+      "Package": "libxrender1",
+      "Version": "1:0.9.10-1.1ubuntu0.1",
+      "Architecture": "arm64",
+      "Source": "libxrender",
+      "filename": "libxrender1_1%3a0.9.10-1.1ubuntu0.1_arm64.deb",
+      "sha256": "f910031ed49174ab9a86adc7978226584d15cbe87eecc3afadfec9af2adaeec4"
+    },
+    {
+      "Package": "libxshmfence1",
+      "Version": "1.3-1build5",
+      "Architecture": "arm64",
+      "Source": "libxshmfence",
+      "filename": "libxshmfence1_1.3-1build5_arm64.deb",
+      "sha256": "8764cf3566b060817cd4ad7dd367c45ca29d133d325c4145644cbcbd639830b2"
+    },
+    {
+      "Package": "libxtst6",
+      "Version": "2:1.2.3-1.1ubuntu0.1",
+      "Architecture": "arm64",
+      "Source": "libxtst",
+      "filename": "libxtst6_2%3a1.2.3-1.1ubuntu0.1_arm64.deb",
+      "sha256": "b92af64612a122f046ef1e1a11e84f2a028707eea4343726a5914a1a78aa7898"
+    },
+    {
+      "Package": "libxxf86vm1",
+      "Version": "1:1.1.4-1build4",
+      "Architecture": "arm64",
+      "Source": "libxxf86vm",
+      "filename": "libxxf86vm1_1%3a1.1.4-1build4_arm64.deb",
+      "sha256": "e3977d43433269eb5081cbc83a7fefb59f90cbc457902d8046a032a3e280e292"
+    },
+    {
+      "Package": "libzstd1",
+      "Version": "1.5.5+dfsg2-2ubuntu0.1",
+      "Architecture": "arm64",
+      "Source": "libzstd",
+      "filename": "libzstd1_1.5.5+dfsg2-2ubuntu0.1_arm64.deb",
+      "sha256": "6d62f40da7c3602f0faf0d375954f4e18bdb99ce635943b5d7c664bec567fb19"
+    },
+    {
+      "Package": "mesa-libgallium",
+      "Version": "25.2.8-0ubuntu0.24.04.5",
+      "Architecture": "arm64",
+      "Source": "mesa",
+      "filename": "mesa-libgallium_25.2.8-0ubuntu0.24.04.5_arm64.deb",
+      "sha256": "8b7fd785eec5116b3e15bda0abc190c047873c45565eb93e00cd0b7bcf3fe9fc"
+    },
+    {
+      "Package": "x11-xkb-utils",
+      "Version": "7.7+8build2",
+      "Architecture": "arm64",
+      "filename": "x11-xkb-utils_7.7+8build2_arm64.deb",
+      "sha256": "1be1f73f3f9c62540591ab9ed79391b07e446af258574316f3e15cf2026ca117"
+    },
+    {
+      "Package": "xfonts-base",
+      "Version": "1:1.0.5+nmu1",
+      "Architecture": "all",
+      "filename": "xfonts-base_1%3a1.0.5+nmu1_all.deb",
+      "sha256": "5fbb9f9e954cdde7a5c1b1c3b6c1fe3b4bf4a3aedc952b7b9745afe5dd9dc1eb"
+    },
+    {
+      "Package": "xkb-data",
+      "Version": "2.41-2ubuntu1.1",
+      "Architecture": "all",
+      "Source": "xkeyboard-config",
+      "filename": "xkb-data_2.41-2ubuntu1.1_all.deb",
+      "sha256": "e99f2a0b4c56cdf35dec489e56b6a8418826cab8ce6306ec6d0bd98e2cd0014a"
+    },
+    {
+      "Package": "xvfb",
+      "Version": "2:21.1.12-1ubuntu1.9",
+      "Architecture": "arm64",
+      "Source": "xorg-server",
+      "filename": "xvfb_2%3a21.1.12-1ubuntu1.9_arm64.deb",
+      "sha256": "15827310fc6f356ba8259b102301f5417264f742a9abf3bd7f3487dc1c5ad42c"
+    },
+    {
+      "Package": "zlib1g",
+      "Version": "1:1.3.dfsg-3.1ubuntu2.3",
+      "Architecture": "arm64",
+      "Source": "zlib",
+      "filename": "zlib1g_1%3a1.3.dfsg-3.1ubuntu2.3_arm64.deb",
+      "sha256": "84536bcf440cf0f988899b24b6c7df32cb9ff9f0dfa97d5e7efcc2dc088d15dc"
+    }
+  ]
+}

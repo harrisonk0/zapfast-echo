@@ -14,6 +14,15 @@ Then run the add-on helper as a regular user, not with `sudo`. Allow at least 2 
 
 From the source checkout, run `python3 scripts/install-local.py`. You can pass the Echo's IPv4 address as an argument to skip the prompt. The helper chooses the workstation's LAN address, uses port 8765 by default (`--port 0` selects a free port), builds in a temporary folder, verifies the outputs and serves only the install files to the Echo and the workstation. Leave it running until Setup finishes. It closes the local server and cleans up the build on Ctrl+C. Nothing is installed on the Echo until you approve it in Setup.
 
+## Release builds
+
+GitHub Actions builds the versioned release using the checked-in Debian package
+lock, the Ubuntu signed snapshot and a separately rebuilt ARM64 ZapFast client.
+See [release source and notices](REDISTRIBUTION.md). CI checks every stock
+artifact and fails if the signed source package inputs or its offline tests
+are missing. The local helper below is for private builds only; it uses the
+original client with its upstream sounds.
+
 ## Manual build and staging
 
 Use this path for a long-lived entry or a separate HTTPS host:

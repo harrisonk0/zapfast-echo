@@ -74,7 +74,7 @@ def extract_debs(debs, output):
     return out
 
 
-def assemble(ubuntu, runtime, focus, upstream):
+def assemble(ubuntu, runtime, focus, upstream, rebuilt=None, cert_source=None):
     def copy(relative, dest=None):
         path = (ubuntu / relative).resolve(strict=True)
         if not path.is_relative_to(ubuntu) or not path.is_file():
@@ -86,14 +86,20 @@ def assemble(ubuntu, runtime, focus, upstream):
 
     app = runtime / 'app'
     app.mkdir()
-    with tarfile.open(upstream, 'r:gz') as bundle:
-        for name in ('zapfast', 'LICENSE', 'THIRD-PARTY-NOTICES.md'):
-            member = bundle.getmember(f'{CLIENT}/{name}')
-            if not member.isfile() or member.size > 120 * 1024**2:
-                raise ValueError(f'invalid upstream file: {name}')
-            with bundle.extractfile(member) as source, (app / name).open('wb') as out:
-                shutil.copyfileobj(source, out)
-            (app / name).chmod(0o755 if name == 'zapfast' else 0o644)
+    app_files = ('zapfast', 'LICENSE', 'THIRD-PARTY-NOTICES.md')
+    if rebuilt:
+        for name in (*app_files, 'BUILD-PROVENANCE.txt', 'CARGO-LICENSES.txt'):
+            shutil.copyfile(rebuilt/name, app/name)
+            (app/name).chmod(0o755 if name == 'zapfast' else 0o644)
+    else:
+        with tarfile.open(upstream, 'r:gz') as bundle:
+            for name in app_files:
+                member = bundle.getmember(f'{CLIENT}/{name}')
+                if not member.isfile() or member.size > 120 * 1024**2:
+                    raise ValueError(f'invalid upstream file: {name}')
+                with bundle.extractfile(member) as source, (app / name).open('wb') as out:
+                    shutil.copyfileobj(source, out)
+                (app / name).chmod(0o755 if name == 'zapfast' else 0o644)
 
     work = [app / 'zapfast']
     for name in ('Xvfb', 'xkbcomp', 'fc-match', 'dbus-daemon', 'dbus-send', 'gnome-keyring-daemon'):
@@ -147,7 +153,20 @@ def assemble(ubuntu, runtime, focus, upstream):
             copy(notice.relative_to(ubuntu))
     ssl = runtime / 'ssl'
     ssl.mkdir()
-    certs = b''.join(p.read_bytes() + b'\n' for p in sorted((ubuntu / 'usr/share/ca-certificates/mozilla').glob('*.crt')))
+    crt_paths = sorted((ubuntu / 'usr/share/ca-certificates/mozilla').glob('*.crt'))
+    if rebuilt:
+        source_paths = {p.name: p for p in (cert_source/'mozilla').glob('*.crt')}
+        for crt in crt_paths:
+            if crt.read_bytes() != source_paths[crt.name].read_bytes():
+                raise ValueError(f'certificate does not match published source: {crt.name}')
+        for name in ('GPL-2', 'GPL-3', 'LGPL-2', 'LGPL-2.1', 'LGPL-3', 'GFDL-1.2', 'GFDL-1.3', 'Apache-2.0', 'MPL-2.0'):
+            common = Path('/usr/share/common-licenses')/name
+            if common.is_file():
+                (runtime/'LICENSES').mkdir(exist_ok=True)
+                shutil.copyfile(common, runtime/'LICENSES'/name)
+        shutil.copyfile(ROOT/'docs/REDISTRIBUTION.md', runtime/'LICENSES/REDISTRIBUTION.md')
+        shutil.copyfile(ROOT/'docs/REDISTRIBUTION.md', focus/'LICENSES/REDISTRIBUTION.md')
+    certs = b''.join(p.read_bytes() + b'\n' for p in crt_paths)
     if len(certs) < 10000:
         raise ValueError('missing Ubuntu certificates')
     (ssl / 'certs.pem').write_bytes(certs)
@@ -155,18 +174,32 @@ def assemble(ubuntu, runtime, focus, upstream):
     binary = xvfb.read_bytes()
     if binary.count(b'/usr/bin\0') != 1 or len(b'/usr/bin\0') != len(b'./helper\0'):
         raise ValueError('unexpected Xvfb build; review its XKB helper path before updating the recipe')
-    xvfb.write_bytes(binary.replace(b'/usr/bin\0', b'./helper\0'))
+    after = binary.replace(b'/usr/bin\0', b'./helper\0')
+    xvfb.write_bytes(after)
+    if rebuilt:
+        (runtime/'LICENSES/Xvfb-MODIFIED.txt').write_text(
+            'Xvfb is modified by ZapFast Echo. Its exact Ubuntu source and binary '
+            'package provenance are in ubuntu-corresponding-source.tar.gz. '
+            'Original X.Org and other notices: usr/share/doc/xvfb/copyright.\n'
+            'Patch: change the single NUL-terminated compiled XKB helper path '
+            'from /usr/bin to ./helper, an equal-length substitution. No other bytes are changed.\n'
+            f'Unmodified Xvfb SHA-256: {hashlib.sha256(binary).hexdigest()}\n'
+            f'Modified Xvfb SHA-256: {hashlib.sha256(after).hexdigest()}\n')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--debs', type=Path, default=ROOT/'build/apt/archives')
     parser.add_argument('--client', type=Path, default=ROOT/'build/inputs'/(CLIENT+'.tar.gz'))
+    parser.add_argument('--rebuilt-client', type=Path, help='release-mode directory from the CI ARM64 client build')
+    parser.add_argument('--cert-source', type=Path, help='exact authenticated ca-certificates source tree, unpacked by dpkg-source')
     parser.add_argument('--out', type=Path, default=ROOT/'build/dist')
     parser.add_argument('--expect-inputs', type=Path, help='verify the Ubuntu inputs against the recorded build inventory')
     parser.add_argument('--test-root', type=Path, help='optional new directory to save unpacked runtime for offline QA')
     args = parser.parse_args()
-    if sha(args.client) != CLIENT_SHA:
+    if args.rebuilt_client and (not args.expect_inputs or not args.cert_source):
+        parser.error('release mode requires the locked Ubuntu inputs and exact certificate sources')
+    if not args.rebuilt_client and sha(args.client) != CLIENT_SHA:
         raise ValueError('official ZapFast ARM64 release does not match its published checksum')
     if args.test_root and args.test_root.exists():
         raise ValueError('--test-root must not already exist')
@@ -179,14 +212,15 @@ def main():
         inputs = extract_debs(args.debs, ubuntu)
         if args.expect_inputs:
             prior = json.loads(args.expect_inputs.read_text())
-            if inputs != prior['ubuntu_debs'] or prior['zapfast']['sha256'] != CLIENT_SHA:
+            if inputs != prior['ubuntu_debs'] or (not args.rebuilt_client and prior.get('zapfast', {}).get('sha256') != CLIENT_SHA):
                 raise ValueError('build inputs differ from the recorded inventory')
-        assemble(ubuntu, runtime, focus, args.client)
+        assemble(ubuntu, runtime, focus, args.client, args.rebuilt_client, args.cert_source)
         archive(runtime, args.out/'runtime.tar.gz')
         archive(focus, args.out/'focus.tar.gz')
         if args.test_root:
             shutil.copytree(runtime, args.test_root)
-    note = {'zapfast': {'release': CLIENT, 'sha256': CLIENT_SHA}, 'ubuntu_debs': inputs}
+    client = {'kind': 'official', 'sha256': CLIENT_SHA} if not args.rebuilt_client else {'kind': 'rebuilt', 'sha256': sha(args.rebuilt_client/'zapfast')}
+    note = {'zapfast': client, 'ubuntu_debs': inputs}
     (args.out.parent/'runtime-build-inputs.json').write_text(json.dumps(note, indent=2)+'\n')
     for name in ('runtime.tar.gz', 'focus.tar.gz'):
         path = args.out/name

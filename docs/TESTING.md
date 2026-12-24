@@ -36,7 +36,11 @@ mkdir -p "$repo/build/offline-proof"
   unshare --user --map-root-user --net go test -v -run TestPackagedOfflinePanelSession)
 ```
 
-If isolated networking is unavailable, do not use a real account as a substitute. The isolated client cannot fetch a pairing code; disconnect warnings in this test are expected. The test checks two clean launches, registration of the unmodified ARM64 application's AccessKit root, keyboard toggle and panel preemption. It does not log into WhatsApp or claim to type in a live chat.
+If isolated networking is unavailable, do not use a real account as a substitute. The isolated client cannot fetch a pairing code; disconnect warnings in this test are expected. The test checks two clean launches, registration of the ARM64 application's AccessKit root, keyboard toggle and panel preemption. It does not log into WhatsApp or claim to type in a live chat.
+
+Tests without stock TECHO5 create a private tmpfs cache under `/dev/shm`.
+The release workflow also runs TECHO5's `mkcatalog` from the pinned firmware
+release and checks a static ELF with ARMv7 attributes and no interpreter.
 
 Test the exact compiled ARMv7 binary's stock protocol handling separately (no framebuffer is required):
 
