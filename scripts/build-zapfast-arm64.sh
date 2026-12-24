@@ -47,14 +47,23 @@ PY
 index=$(mktemp)
 rm "$index"
 trap 'rm -f "$index"' EXIT
+GIT_INDEX_FILE="$index" git read-tree HEAD
 GIT_INDEX_FILE="$index" git add -u -- .
 GIT_INDEX_FILE="$index" git add -- patch-zapfast-echo.py
+GIT_INDEX_FILE="$index" git diff --cached --quiet -- Cargo.lock
+GIT_INDEX_FILE="$index" git ls-files --error-unmatch Cargo.toml Cargo.lock LICENSE src/main.rs assets/sounds/receive.wav assets/sounds/alert.wav patch-zapfast-echo.py
+[[ $(GIT_INDEX_FILE="$index" git ls-files | wc -l) -ge $(git ls-files | wc -l) ]]
 tree=$(GIT_INDEX_FILE="$index" git write-tree)
 export GIT_AUTHOR_NAME='ZapFast Echo build' GIT_COMMITTER_NAME='ZapFast Echo build'
 export GIT_AUTHOR_EMAIL=build@example.invalid GIT_COMMITTER_EMAIL=build@example.invalid
 export GIT_AUTHOR_DATE="@$SOURCE_DATE_EPOCH +0000" GIT_COMMITTER_DATE="@$SOURCE_DATE_EPOCH +0000"
 commit=$(git commit-tree "$tree" -m 'ZapFast Echo v0.22.2 notification tone variant')
 git -c tar.umask=0022 archive --format=tar --prefix=zapfast-echo-client/ "$commit" | gzip -n -6 > "$ZAPFAST_CLIENT_OUT/zapfast-client-source.tar.gz"
+# Pack before artifact transport so it preserves dotfiles, symlinks and modes.
+test -d "$ZAPFAST_CLIENT_OUT/cargo-mpl-source"
+LC_ALL=C TZ=UTC tar --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --numeric-owner \
+  -C "$ZAPFAST_CLIENT_OUT/cargo-mpl-source" -cf - . | gzip -n -6 > "$ZAPFAST_CLIENT_OUT/zapfast-client-mpl-source.tar.gz"
+rm -rf -- "$ZAPFAST_CLIENT_OUT/cargo-mpl-source"
 (
   printf '%s\n' 'Upstream ZapFast v0.22.2' "Upstream commit: $pin" 'Modifications: original MIT PCM tones and notices; disable built-in executable updates in favor of TECHO5.'
   rustc +1.100.1 --version

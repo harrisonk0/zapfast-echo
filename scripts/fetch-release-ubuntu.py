@@ -46,7 +46,7 @@ def fetch(url, target, digest=None, size=None):
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.with_name(target.name + '.part')
     subprocess.run(['curl', '--proto', '=https', '--proto-redir', '=https', '--fail', '--silent',
-                    '--show-error', '--location', '--retry', '2', '--max-time', '900',
+                    '--show-error', '--location', '--retry', '4', '--retry-max-time', '90', '--max-time', '900',
                     '--output', tmp, url], check=True)
     if digest and (tmp.stat().st_size != size or sha(tmp) != digest):
         raise ValueError(f'download does not match signed index: {target.name}')
@@ -94,7 +94,14 @@ def main():
                 path = component+'/'+kind+'.xz'
                 digest, size = indexes[path]
                 f = here/path
-                fetch(url+'/'+path, f, digest, size)
+                if data.get('Acquire-By-Hash', '').casefold() == 'yes':
+                    by_hash = path.rsplit('/', 1)[0]+'/by-hash/SHA256/'+digest
+                    try:
+                        fetch(url+'/'+by_hash, f, digest, size)
+                    except subprocess.CalledProcessError:
+                        fetch(url+'/'+path, f, digest, size)
+                else:
+                    fetch(url+'/'+path, f, digest, size)
                 with lzma.open(f, 'rt', encoding='utf-8') as text:
                     for x in paragraphs(text):
                         key = (x['Package'], x['Version'])
